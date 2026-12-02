@@ -47,7 +47,7 @@ function InviteCard({ signedIn, userEmail }: { signedIn: boolean; userEmail: str
   const [accepting, setAccepting] = useState(false)
 
   useEffect(() => {
-    document.title = 'Join workspace · StratMap'
+    document.title = 'Join workspace · Orgsmith'
     rememberInviteToken(token)
     api.get<InvitePreview>(`/api/invites/${encodeURIComponent(token)}`)
       .then(setPreview)
@@ -80,7 +80,7 @@ function InviteCard({ signedIn, userEmail }: { signedIn: boolean; userEmail: str
       <Shell>
         <h1 style={heading}>Invite unavailable</h1>
         <p style={muted}>{loadError}</p>
-        <Link to="/" style={{ ...linkBtn, marginTop: 20 }}>Go to StratMap</Link>
+        <Link to="/" style={{ ...linkBtn, marginTop: 20 }}>Go to Orgsmith</Link>
       </Shell>
     )
   }

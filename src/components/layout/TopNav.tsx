@@ -86,7 +86,7 @@ export function TopNav() {
             style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--input-bg)', border: '1px solid var(--border)', color: 'var(--text)', cursor: 'pointer' }}
           ><Menu size={17} /></button>
         )}
-        {!isPhone && <><span style={{ fontSize: 12, color: 'var(--dim)' }}>StratMap</span>
+        {!isPhone && <><span style={{ fontSize: 12, color: 'var(--dim)' }}>Orgsmith</span>
         <ChevronRight size={12} color="var(--dim)" /></>}
         <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
       </div>

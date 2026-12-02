@@ -18,7 +18,7 @@ describe('EmbedPage', () => {
   beforeEach(() => vi.stubGlobal('fetch', reply(200)))
   afterEach(() => { vi.unstubAllGlobals(); document.documentElement.removeAttribute('data-theme') })
 
-  it('shows the chart read-only, with the StratMap mark on a free workspace', async () => {
+  it('shows the chart read-only, with the Orgsmith mark on a free workspace', async () => {
     vi.stubGlobal('fetch', reply(200, { name: 'Acme', nodes: [{}], edges: [], departments: [], branding: true }))
     show('abc123')
     expect(await screen.findByTestId('chart')).toHaveTextContent('Acme:1')

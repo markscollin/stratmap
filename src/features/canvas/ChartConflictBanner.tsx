@@ -30,7 +30,7 @@ export function ChartConflictBanner({ chartId, onReload, flow = false }: { chart
         style={{
           display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 8,
           fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
-          background: 'var(--brand)', color: '#fff', border: 'none',
+          background: 'var(--brand-fill)', color: '#fff', border: 'none',
         }}
       >
         <RefreshCw size={13} /> Reload

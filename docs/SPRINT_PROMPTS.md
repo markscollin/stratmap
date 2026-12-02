@@ -1,4 +1,4 @@
-# StratMap Sprint Prompts
+# Orgsmith Sprint Prompts
 *Original curated prompts for each feature across Sprints 2–7.*  
 *Use alongside BACKLOG.md to reference detailed requirements while coding.*
 
@@ -9,7 +9,7 @@
 ### Prompt 2.1 — Add Node Modal
 
 ```
-In the StratMap project, build the Add Node modal.
+In the Orgsmith project, build the Add Node modal.
 
 Reference: src/types/chart.ts for the OrgNode type.
 Reference: stratmap-design-brief.md for component rules and colour tokens.
@@ -158,7 +158,7 @@ Guard against:
 ### Prompt 2.4 — Undo/Redo History
 
 ```
-Implement undo/redo for all canvas operations in StratMap.
+Implement undo/redo for all canvas operations in Orgsmith.
 
 Operations that should be undoable:
 - Add node
@@ -206,7 +206,7 @@ Show a brief toast notification when undoing/redoing:
 
 ```
 Polish the node cards on the canvas with full status badge and 
-department colour coding as defined in the StratMap brief.
+department colour coding as defined in the Orgsmith brief.
 
 For each OrgNode rendered on the canvas:
 
@@ -253,7 +253,7 @@ is unfilled.
 ### Prompt 2.6 — Spotlight Search (Cmd+K)
 
 ```
-Build the Spotlight search in StratMap.
+Build the Spotlight search in Orgsmith.
 
 Trigger: Cmd+K or Ctrl+K from anywhere in the app.
 
@@ -298,7 +298,7 @@ from Sprint 1 — just needs to be wired up).
 ### Prompt 3.1 — Clerk Auth Setup
 
 ```
-Set up Clerk authentication in StratMap.
+Set up Clerk authentication in Orgsmith.
 
 Install and configure @clerk/clerk-react.
 
@@ -323,7 +323,7 @@ Install and configure @clerk/clerk-react.
 
 5. Create two auth pages:
    src/pages/SignInPage.tsx — Clerk <SignIn> component, centred, 
-   dark background, StratMap logo above
+   dark background, Orgsmith logo above
    
    src/pages/SignUpPage.tsx — Clerk <SignUp> component, same layout
 
@@ -360,7 +360,7 @@ Step 1 of 2 — "Set up your workspace":
   - Continue button (disabled until workspace name is filled)
 
 Step 2 of 2 — "Invite your team" (optional, skippable):
-  - Heading: "StratMap is better with your team"
+  - Heading: "Orgsmith is better with your team"
   - Three email input rows pre-shown (add more up to 5)
   - Each row: email input + role select (Admin/Editor/Viewer)
   - "Add another" link below
@@ -372,12 +372,12 @@ On completion:
   - Create workspace in userStore: { id, name, role, size, members }
   - If invites entered: add to a pendingInvites array in userStore
   - Navigate to /charts
-  - Show a welcome toast: "Welcome to StratMap, [name] 🎉"
+  - Show a welcome toast: "Welcome to Orgsmith, [name] 🎉"
 
 Layout:
   - Full screen, --bg background
   - Centred card, max-width 480px
-  - StratMap logo top-centre
+  - Orgsmith logo top-centre
   - Step card with --surface background, 32px padding, 20px border-radius
 ```
 
@@ -431,7 +431,7 @@ Wire all this to userStore — no real API yet, just state management.
 ### Prompt 3.4 — Permission-gating Across the UI
 
 ```
-Enforce role-based permissions throughout StratMap's UI.
+Enforce role-based permissions throughout Orgsmith's UI.
 
 Using the permission from useAuth(), apply these rules:
 
@@ -484,7 +484,7 @@ Implementation:
 ### Prompt 4.1 — Plan and Limits State
 
 ```
-Set up the billing and plan state in StratMap.
+Set up the billing and plan state in Orgsmith.
 
 Create src/store/billingStore.ts using Zustand.
 
@@ -593,7 +593,7 @@ Trigger this modal from:
 ### Prompt 4.3 — Limit Enforcement
 
 ```
-Enforce plan limits throughout StratMap using usePlanLimits hook.
+Enforce plan limits throughout Orgsmith using usePlanLimits hook.
 
 1. Chart creation limit:
    In ChartView.tsx, when "New chart" is clicked:
@@ -622,7 +622,7 @@ Enforce plan limits throughout StratMap using usePlanLimits hook.
 5. Free tier watermark on PNG export:
    When exporting PNG on Free plan, add a subtle watermark 
    to the bottom-right of the exported image:
-   "Made with StratMap" in --dim colour, 12px, DM Sans
+   "Made with Orgsmith" in --dim colour, 12px, DM Sans
 
 All limit checks must use usePlanLimits — never inline the logic.
 ```
@@ -632,7 +632,7 @@ All limit checks must use usePlanLimits — never inline the logic.
 ### Prompt 4.4 — Stripe Checkout Integration
 
 ```
-Build the Stripe checkout flow in StratMap.
+Build the Stripe checkout flow in Orgsmith.
 
 This is frontend-only — we are not building a backend yet. 
 Use Stripe's client-only Checkout (Payment Links) for now.
@@ -689,7 +689,7 @@ Use Stripe's client-only Checkout (Payment Links) for now.
 ### Prompt 5.1 — Read-only Share Link
 
 ```
-Build the share link feature in StratMap.
+Build the share link feature in Orgsmith.
 
 1. Add share state to chartStore:
    Each OrgChart gets:
@@ -724,11 +724,11 @@ Build the share link feature in StratMap.
    - Look up the chart by token (from chartStore for now)
    - If password protected: show a password entry screen first
    - Render the full canvas in READ-ONLY mode (no toolbar editing tools)
-   - Show a top bar: StratMap logo (left) + chart name + 
+   - Show a top bar: Orgsmith logo (left) + chart name + 
      status badge (centre) + "Sign up free" button (right, --grad-brand)
    - The "Sign up free" button links to /sign-up
    - No sidebar, no TopNav — clean, focused view
-   - Show a subtle "Made with StratMap" footer
+   - Show a subtle "Made with Orgsmith" footer
 
 4. Share link in chart card:
    In the ChartCard "…" menu, add "Copy share link" as an option
@@ -743,7 +743,7 @@ The /share/:token route is public — do not wrap it in AuthProvider.
 ### Prompt 5.2 — PNG Export
 
 ```
-Build PNG export for org charts in StratMap.
+Build PNG export for org charts in Orgsmith.
 
 Reference: src/utils/export.ts (create this file)
 
@@ -761,7 +761,7 @@ Reference: src/utils/export.ts (create this file)
    - Use html-to-image library (install it: npm install html-to-image)
    - Target the canvas SVG element by a data-export-target attribute
    - Scale up for retina quality at 2x
-   - If includeWatermark: overlay "Made with StratMap" text 
+   - If includeWatermark: overlay "Made with Orgsmith" text 
      bottom-right, --dim colour, 13px
    - Download the PNG file automatically
 
@@ -770,7 +770,7 @@ Reference: src/utils/export.ts (create this file)
    
    Opens an Export panel (popover):
    - "Export as PNG" option — available to all
-     Sub-label for Free: "Includes StratMap watermark"
+     Sub-label for Free: "Includes Orgsmith watermark"
    - "Export as PDF" option — Starter+ 
      Shows lock icon + "Starter feature" on Free
      On Free: clicking opens UpgradeModal
@@ -796,7 +796,7 @@ Reference: src/utils/export.ts (create this file)
 ### Prompt 5.3 — Polish and Soft Launch Prep
 
 ```
-Prepare StratMap for soft launch. Apply polish across the app.
+Prepare Orgsmith for soft launch. Apply polish across the app.
 
 1. Empty states — ensure every page has a proper empty state:
    
@@ -846,14 +846,14 @@ Prepare StratMap for soft launch. Apply polish across the app.
    Create src/components/ui/ErrorBoundary.tsx
    Wrap the main app content
    Show a friendly error screen if something crashes:
-   - StratMap logo
+   - Orgsmith logo
    - "Something went wrong" heading
    - "Refresh the page" button
    - In development: show the error stack
 
 5. Favicon and meta tags:
    Update index.html with:
-   - Title: "StratMap — Map your organisation"
+   - Title: "Orgsmith — Map your organisation"
    - Description meta tag
    - OG image meta tags (use a simple branded placeholder)
    - Theme colour: #060D18
@@ -866,7 +866,7 @@ Prepare StratMap for soft launch. Apply polish across the app.
 ### Prompt 6.1 — TipTap Rich Text JD Editor
 
 ```
-Build the job description editor in StratMap using TipTap.
+Build the job description editor in Orgsmith using TipTap.
 
 File: src/features/jd/JDEditor.tsx
 
@@ -969,7 +969,7 @@ Version history indicator:
 ### Prompt 6.3 — AI JD Drafting
 
 ```
-Build AI-assisted job description drafting in StratMap.
+Build AI-assisted job description drafting in Orgsmith.
 
 This feature calls the Anthropic API from a server-side route
 (api/ai/draft.ts), which streams the result back to the frontend.
@@ -1092,7 +1092,7 @@ Make it real.
 ### Prompt 7.1 — Hierarchical Auto-layout Algorithm
 
 ```
-Build the auto-layout engine for StratMap's org chart canvas.
+Build the auto-layout engine for Orgsmith's org chart canvas.
 
 File: src/utils/layout.ts
 
@@ -1142,7 +1142,7 @@ Free tier: button shows but is locked. Clicking opens UpgradeModal.
 ### Prompt 7.2 — Role Type Tagging
 
 ```
-Add role type tagging to every node in StratMap.
+Add role type tagging to every node in Orgsmith.
 
 Role types represent the headcount context of a position — 
 whether it is an existing role, a new hire, a backfill, etc.
@@ -1196,7 +1196,7 @@ Add to OrgNode type in types/chart.ts:
 ### Prompt 7.3 — Paid Launch Polish
 
 ```
-Final polish before paid launch of StratMap.
+Final polish before paid launch of Orgsmith.
 
 1. Pricing page improvements:
    - Add a FAQ section below the plan cards:
@@ -1229,22 +1229,22 @@ Final polish before paid launch of StratMap.
    
    When user shares a chart (Free):
    After copying the link, show:
-   "Upgrade to Starter to remove the StratMap watermark from exports 
+   "Upgrade to Starter to remove the Orgsmith watermark from exports 
    and protect links with a password."
 
 4. Footer in shared chart view:
-   Replace "Made with StratMap" plain text with a styled component:
-   StratMap logo mark + "Made with StratMap" + "Try it free →" link
+   Replace "Made with Orgsmith" plain text with a styled component:
+   Orgsmith logo mark + "Made with Orgsmith" + "Try it free →" link
    This is the primary viral growth mechanism — make it look good.
 
 5. Page titles:
    Every page should have a dynamic document title:
-   Dashboard:     "StratMap — Dashboard"
-   Chart library: "StratMap — Org Charts"
-   Canvas:        "[Chart name] — StratMap"
-   Roles:         "StratMap — Roles"
-   Shared view:   "[Chart name] — Shared via StratMap"
-   Sign in:       "Sign in — StratMap"
+   Dashboard:     "Orgsmith — Dashboard"
+   Chart library: "Orgsmith — Org Charts"
+   Canvas:        "[Chart name] — Orgsmith"
+   Roles:         "Orgsmith — Roles"
+   Shared view:   "[Chart name] — Shared via Orgsmith"
+   Sign in:       "Sign in — Orgsmith"
 ```
 
 ---

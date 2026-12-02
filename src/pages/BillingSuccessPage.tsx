@@ -52,7 +52,7 @@ export function BillingSuccessPage() {
     <div style={{ padding: '32px', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center', maxWidth: 500 }}>
         <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ background: outcome === 'confirmed' ? 'var(--success)' : 'var(--brand)', borderRadius: '50%', padding: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ background: outcome === 'confirmed' ? 'var(--success)' : 'var(--brand-fill)', borderRadius: '50%', padding: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {outcome === 'confirmed' ? <Check size={32} color="#fff" /> : <Clock size={32} color="#fff" />}
           </div>
         </div>

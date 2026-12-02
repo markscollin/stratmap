@@ -1,8 +1,8 @@
-# StratMap — Claude Project Definition
+# Orgsmith — Claude Project Definition
 
 ## Project Overview
 
-**StratMap** is a collaborative org chart and people planning tool. Full-stack: React + TypeScript frontend, Vercel Serverless API, Neon Postgres via Drizzle ORM.
+**Orgsmith** is a collaborative org chart and people planning tool. Full-stack: React + TypeScript frontend, Vercel Serverless API, Neon Postgres via Drizzle ORM.
 
 **GitHub:** https://github.com/markscollin/stratmap  
 **Repo owner:** markscollin (SSH keys already configured)  
@@ -40,11 +40,11 @@ Dashboard moved to **`/dashboard`**. Public routes (no auth, no layout): `/`,
   onboarding now sends invites.
 
 **Env vars (all no-op until set):** `ANTHROPIC_API_KEY` (server), `RESEND_API_KEY`
-(server) + optional `EMAIL_FROM`, `SENTRY_DSN` (server), `VITE_SENTRY_DSN` (client).
+(server) + optional `EMAIL_FROM`, `EMAIL_REPLY_TO`, `SENTRY_DSN` (server), `VITE_SENTRY_DSN` (client).
 Stripe + Clerk + `ADMIN_SECRET` + `DATABASE_URL` already in `.env.local`.
 
 **Launch gates still requiring YOU (dashboard/ops, not code):** Clerk production keys
-(currently `pk_test_`), Vercel Pro upgrade, custom domain. Plus: have the legal page
+(currently `pk_test_`), Vercel Pro upgrade, custom domain (**`orgsmith.app`**; setup in `docs/DOMAIN_SETUP.md`). **Renamed from StratMap to Orgsmith on 2026-12-02** (the StratMap name and `stratmap.app` belong to another company). `stratmap.pro` is also owned and should redirect to `orgsmith.app`. Internal identifiers keep the old name on purpose: the repo, the npm package, the `stratmap_*` browser-storage keys and the `stratmap-seven.vercel.app` deployment. Plus: have the legal page
 content reviewed by a lawyer.
 
 **e2e (roadmap 3.3, 2026-11-06):** `npm run test:e2e` runs Playwright against `scripts/e2e-server.mjs`
@@ -75,7 +75,7 @@ content reviewed by a lawyer.
 and what "done" means. Tick items there as they ship. The root `BACKLOG.md` is historical.
 - **Owner actions:** `docs/OWNER_CHECKLIST.md` lists everything that needs the owner's accounts, in priority order. `npm run check:env -- <file>` checks a `vercel env pull` file (names and verdicts only, never values); `npm run check:webhook -- <preview-url> <whsec>` sends a signed test event to a deployed webhook (the R-05 check). Tests: `api/__tests__/owner-scripts.test.ts`.
 - **Known broken until fixed:** nothing from the P0 band. R-04 needs the owner's legal facts and R-05 a deployed-preview check (both below).
-- Real test counts (2026-11-28, after R-78): **1,097 frontend (+2 skipped launch-gate) + 1,029 API**, **133 e2e (full run 132/132 on 2026-11-28, plus 1 skipped: the landing-image generator, which runs only with `npm run make:landing-images`**; a lone first-test failure at cold start is a known startup flake, rerun it). Note: e2e serves the working tree through Vite, so editing files while it runs can fail a test through a hot reload. Typecheck clean, lint 0 errors (14 warnings), build OK, `npm audit --omit=dev` 0 advisories (22 with dev tooling, see "P3 tail"). Older counts elsewhere in this file are stale; this line is the one to update.
+- Real test counts (2026-12-02, after the Orgsmith rename and brand pass): **1,101 frontend (+2 skipped launch-gate) + 1,035 API**, **133 e2e (full run 132/132 on 2026-11-28, plus 1 skipped: the landing-image generator, which runs only with `npm run make:landing-images`**; a lone first-test failure at cold start is a known startup flake, rerun it). Note: e2e serves the working tree through Vite, so editing files while it runs can fail a test through a hot reload. Typecheck clean, lint 0 errors (14 warnings), build OK, `npm audit --omit=dev` 0 advisories (22 with dev tooling, see "P3 tail"). Older counts elsewhere in this file are stale; this line is the one to update.
 
 ### Daily maintenance, share fields, references, bundle, CSP, a11y (P2 band, 2026-11-15)
 - **`GET /api/cron/daily-maintenance`** (Vercel cron 03:41 UTC, `CRON_SECRET` like the purge; auth in `api/_lib/cron.ts`): (R-22) re-reads up to 100 workspaces' Stripe subscriptions through `syncSubscription`, oldest-synced first, and reports each correction to Sentry as a probable missed webhook (`api/_lib/reconcile.ts`); (R-27) `pruneRateLimits` deletes limiter rows whose window ended over an hour ago (`rate_limits.window_seconds`, migration 0014; a limiter failure is still fail-open but sampled to Sentry); (R-40) `sendTrialNotices` emails owners/admins 3 days before and after a trial ends, once each (`workspaces.trial_warned_at` / `trial_ended_notice_at`, cleared by `grant-trial`). One step failing never stops the others. (R-71) Quick steps run first; reconciliation and daily versions stop at a 45 s budget (`CRON_BUDGET_MS`, `vercel.json` `maxDuration: 60` for `api/cron/*.ts`); both cron jobs ping `CRON_HEARTBEAT_URL_DAILY`/`_PURGE` (`pingHeartbeat`, `/fail` on failure). The webhook also handles `charge.refunded` and `charge.dispute.created`: Sentry plus an email to the optional `BILLING_ALERT_EMAIL`, never an automatic action (`api/_lib/billingAlerts.ts`). Tests: `daily-maintenance.test.ts`.
@@ -295,7 +295,7 @@ New-chart content comes from `src/lib/chartTemplates.ts`.
   `src/lib/updateFromFile.ts` (`buildUpdatePlan`) matches rows by ID, then email, then a unique name (only for roles with no key), and
   returns joiners, leavers, moves, edits and the whole resulting chart. Rules: only mapped columns change; a role in the file gets the
   manager the file names (its first line in is replaced, other drawn lines stay unless they touch a leaver); leavers are people or
-  file roles that the file lacks (open/planned roles made in StratMap stay); joiners go under their manager (`placeUnderManager`).
+  file roles that the file lacks (open/planned roles made in Orgsmith stay); joiners go under their manager (`placeUnderManager`).
   `POST /api/charts/:id/sync` `{ nodes, edges, departments }` (structural, editor, every plan) applies it with `applySnapshot`
   (atomic, revision-claimed, removed roles to the trash with comments/JDs, `deletedBy` = the person) after an automatic version
   "Before update from file"; **existing roles keep their position and photo whatever the body says**; it refuses growth past the
@@ -372,8 +372,8 @@ New-chart content comes from `src/lib/chartTemplates.ts`.
   unknown, rate-limited and legacy-token links all get the same generic preview. Everything is HTML-escaped (`escapeHtml`). Always `noindex`, `no-store`.
 - **`/pricing` is public:** `PricingRoute` shows the plans in the marketing layout (`PublicNav`) to visitors (every CTA → `/sign-up`, no "Current plan") and the in-app
   layout with real checkout to signed-in people. `AuthProvider` treats it as an *optional-auth* page: no sign-in redirect, but a signed-in person's workspace and plan still load.
-- **Watermark (2.6):** `showsBranding(tier)` in `src/lib/plans.ts` (Free only). `exportAsPNG(…, { watermark })` draws "Made with StratMap" into the pixels
-  (`drawWatermark`). `GET /api/share/:code` returns a `branding` boolean (never the plan); `SharePage` shows the "Made with StratMap" pill only when true (Privacy/Terms stay),
+- **Watermark (2.6):** `showsBranding(tier)` in `src/lib/plans.ts` (Free only). `exportAsPNG(…, { watermark })` draws "Made with Orgsmith" into the pixels
+  (`drawWatermark`). `GET /api/share/:code` returns a `branding` boolean (never the plan); `SharePage` shows the "Made with Orgsmith" pill only when true (Privacy/Terms stay),
   and passes it to `OrgChart` as `brandExports`. PDF is paid-only and CSV is data, so neither is marked. It is client-side, so it can be bypassed by a determined user. **The same is accepted for auto-layout and PDF export (owner decision D-9, R-76):** auto-layout only saves positions and the PDF is drawn in the browser, so both are gated in the UI only. Do not spend effort on server-side enforcement without asking.
 - **Not verifiable locally:** the Vercel rewrites and `includeFiles` only run on Vercel. After the first deploy: open `/charts/x` directly (should load the app),
   and paste a share link into Slack (should unfurl with the name and role count).
@@ -550,7 +550,7 @@ Growth feature (`'version-history'` in `PAID_FEATURES`). Tests: `api/__tests__/s
 
 ## Embeds (Phase 5, 2026-11-10)
 
-- **`/embed/:code`** (`src/pages/EmbedPage.tsx`, public route) shows a shared chart read-only, with no toolbar. It uses the same public share code, so turning sharing off or revoking the link empties every embed ("This chart is no longer shared"). Short codes only (never legacy URL tokens). The "Made with StratMap" pill shows on Free only, like share pages.
+- **`/embed/:code`** (`src/pages/EmbedPage.tsx`, public route) shows a shared chart read-only, with no toolbar. It uses the same public share code, so turning sharing off or revoking the link empties every embed ("This chart is no longer shared"). Short codes only (never legacy URL tokens). The "Made with Orgsmith" pill shows on Free only, like share pages.
 - **Framing:** `vercel.json` now has two header blocks. Everything except `/embed/*` keeps `X-Frame-Options: DENY` and `frame-ancestors 'none'` (source `/((?!embed/).*)`); `/embed/*` drops X-Frame-Options, uses `frame-ancestors *` and adds `X-Robots-Tag: noindex`. `src/lib/__tests__/vercelRewrites.test.ts` checks both sides. **Not verifiable locally** (headers only run on Vercel): after deploy, embed a chart in a Notion page and check `/share/x` still refuses to be framed.
 - **UI:** Share settings has "Copy embed code" (an `<iframe>` snippet) once a chart is public.
 - **Embed options (2026-11-19):** the address carries them: `/embed/<code>?theme=light|dark&names=hide`. `src/lib/embedOptions.ts` (pure: `parseEmbedOptions`, `embedUrl`, `embedSnippet`, `applyEmbedOptions`) is shared by the share panel (an "Embed theme" select and a "Show role titles only" box that rewrite the snippet) and `EmbedPage` (sets `data-theme` on the page only, never saved; with `names=hide` the role title replaces the name and the photo is dropped before the chart draws). Unknown values are ignored. **Display only:** `GET /api/share/:code` still sends names (D-5), so hide-names is not a privacy control, and the panel says so. Tests: `embedOptions.test.ts`, `EmbedPage.test.tsx`, `tests/e2e/embed.spec.ts`.
@@ -830,7 +830,7 @@ Both mechanisms work independently and can coexist.
 | Item | Notes |
 |---|---|
 | AI drafting e2e | Add `ANTHROPIC_API_KEY` (server-side) to Vercel env; verify streaming works in production build |
-| Free tier PNG watermark | Add "Made with StratMap" overlay to PNG export when plan = free |
+| Free tier PNG watermark | Add "Made with Orgsmith" overlay to PNG export when plan = free |
 | Landing/marketing page | Public `/` (currently redirects to sign-in). Needs value prop, screenshot/demo, pricing link, CTA |
 | Error monitoring | Sentry — catch production errors. Add `SENTRY_DSN` to Vercel env |
 | Soft launch checklist | Run through BACKLOG.md checklist: OAuth, mobile sidebar, Playwright e2e clean pass |
@@ -930,6 +930,8 @@ All colours use CSS custom properties (never hardcoded hex). See `src/styles/glo
 
 **Light theme** (`data-theme='light'`): inverts backgrounds, adjusts text/accent colours.
 
+**Brand fills (2026-11-28):** anything with white text or a white knob on it (buttons, switches, checkboxes, email buttons) uses `--brand-fill` (`#0369A1`, 5.9:1) or `--grad-brand` (`#0369A1`→`#075985`), never `--brand`: white on `#0EA5E9` is 2.77:1. `--brand` stays for text, lines, links and focus rings. `contrast.test.ts` checks the fills, both gradient stops and the email colours. **Logo:** `LogoMark` (`src/components/ui/LogoMark.tsx`) is the same drawing as `public/favicon.svg` and `public/apple-touch-icon.png`; change all three together. It carries no name, so a rename does not touch it. **Emails** (`api/_lib/email.ts`): `shell()` puts the mark (the PNG, from `getAppUrl()`; left out on a local address) and the name above every email; `sendEmail` adds a plain-text part (`htmlToText`) and `EMAIL_REPLY_TO`. Test: `email-format.test.ts`.
+
 Font: **DM Sans** (400–800 weight) + **JetBrains Mono** (code)
 
 ---
@@ -937,7 +939,7 @@ Font: **DM Sans** (400–800 weight) + **JetBrains Mono** (code)
 ## Deployment
 
 ✅ **Vercel is live and auto-deploys from main branch.**
-- Production URL: https://stratmap-seven.vercel.app
+- Production URL: https://stratmap-seven.vercel.app (custom domain `orgsmith.app` once O-03 is done; keep the vercel.app address working for old share links)
 - GitHub integration: every push to `main` triggers deployment
 
 ---

@@ -7,11 +7,11 @@
 
 import { resolveOrigin, type OriginEnv } from './siteOrigin'
 
-export const SITE_NAME = 'StratMap'
+export const SITE_NAME = 'Orgsmith'
 export const SEO_START = '<!--seo:start-->'
 export const SEO_END = '<!--seo:end-->'
-/** Used only when nothing says where the app lives (set APP_URL once there is a custom domain). */
-export const DEFAULT_SITE_URL = 'https://stratmap-seven.vercel.app'
+/** Used only when nothing says where the app lives; production sets APP_URL=https://orgsmith.app (O-03). */
+export const DEFAULT_SITE_URL = 'https://orgsmith.app'
 
 export interface PageMeta {
   title: string
@@ -27,21 +27,21 @@ const HOME_DESCRIPTION =
 
 /** Pages search engines should index. Each is also written to its own HTML file at build time. */
 export const PUBLIC_PAGES: PageMeta[] = [
-  { path: '/', title: 'StratMap — Map your organisation. Build it deliberately.', description: HOME_DESCRIPTION },
+  { path: '/', title: 'Orgsmith — Map your organisation. Build it deliberately.', description: HOME_DESCRIPTION },
   {
     path: '/pricing',
-    title: 'Pricing — StratMap',
+    title: 'Pricing — Orgsmith',
     description: 'Start free, then upgrade for job descriptions, approval workflows, PDF export, AI drafting and headcount planning. Simple monthly or annual plans.',
   },
   {
     path: '/privacy',
-    title: 'Privacy Policy — StratMap',
-    description: 'How StratMap collects, uses and protects your information.',
+    title: 'Privacy Policy — Orgsmith',
+    description: 'How Orgsmith collects, uses and protects your information.',
   },
   {
     path: '/terms',
-    title: 'Terms of Service — StratMap',
-    description: 'The terms that apply when you use StratMap.',
+    title: 'Terms of Service — Orgsmith',
+    description: 'The terms that apply when you use Orgsmith.',
   },
 ]
 

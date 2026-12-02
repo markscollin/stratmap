@@ -64,7 +64,7 @@ export function Dashboard() {
   }
 
   useEffect(() => {
-    document.title = 'StratMap — Dashboard'
+    document.title = 'Orgsmith — Dashboard'
     void fetchPlans()
     fetchStats()
   }, []) // eslint-disable-line
@@ -120,7 +120,7 @@ export function Dashboard() {
   if (loaded && charts.length === 0) {
     return (
       <div style={{ padding: pad, animation: 'fadeUp .3s ease-out' }}>
-        <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px', marginBottom: 20 }}>Welcome to StratMap</h1>
+        <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px', marginBottom: 20 }}>Welcome to Orgsmith</h1>
         <OnboardingChecklist />
         <DashboardEmpty />
       </div>

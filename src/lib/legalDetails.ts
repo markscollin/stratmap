@@ -5,7 +5,7 @@
 // placeholders and the banner disappear by themselves. `npm run check:legal` fails until that is so.
 // The text is still a template until a lawyer has reviewed it (docs/LAUNCH_REVIEW_BACKLOG.md, O-05).
 export interface LegalDetails {
-  /** Full legal name of the company that runs StratMap, e.g. "Acme StratMap Ltd". */
+  /** Full legal name of the company that runs Orgsmith, e.g. "Acme Orgsmith Ltd". */
   companyName: string
   /** Registered office or postal address. */
   address: string

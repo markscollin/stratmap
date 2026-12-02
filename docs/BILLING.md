@@ -1,6 +1,6 @@
 # Billing life-cycle
 
-How StratMap keeps a workspace's plan in step with Stripe (roadmap 1.3 and 1.4).
+How Orgsmith keeps a workspace's plan in step with Stripe (roadmap 1.3 and 1.4).
 
 ## Decisions (owner, 2026-11-05)
 
@@ -8,7 +8,7 @@ How StratMap keeps a workspace's plan in step with Stripe (roadmap 1.3 and 1.4).
   paid plan and everyone sees a banner. Admins see an **Update payment** button. When Stripe gives up, it cancels the
   subscription or marks it `unpaid`, and the workspace drops to Free. Nothing is deleted.
 - **Cancel and downgrade:** these take effect **at the end of the billing period**. Upgrades apply immediately, with proration.
-- **Failed-payment email:** StratMap emails owners and admins (through Resend) on the **first** failed renewal attempt
+- **Failed-payment email:** Orgsmith emails owners and admins (through Resend) on the **first** failed renewal attempt
   only. The banner covers later retries.
 - **Seats (1.5):** flat tiers with a hard seat cap (Free 3, Starter 5, Growth 10). A seat is a member or a live pending
   invite. The cap is checked on invite, on accept and on resending an expired invite. A downgrade never removes anyone.
@@ -71,7 +71,7 @@ How StratMap keeps a workspace's plan in step with Stripe (roadmap 1.3 and 1.4).
    - **Promotion codes:** Checkout allows them; create codes only from the coupons you mean to offer and give each a limit (redemptions, expiry, first-time customers), since any code that exists can be typed in.
 3. **Subscriptions and emails → Manage failed payments:** turn on Smart Retries. After all retries fail,
    choose **cancel the subscription** or **mark it as unpaid**. Both downgrade to Free.
-   You can leave Stripe's own failed-payment emails off, because StratMap sends its own.
+   You can leave Stripe's own failed-payment emails off, because Orgsmith sends its own.
 4. **Tax (R-60, waits on decision D-6).** Checkout always asks for a billing address and offers a VAT/tax id field (both saved on the
    customer, so they appear on invoices). Stripe does **not** calculate tax until you switch it on:
    - register for VAT (and anywhere else you must collect tax) and add the registrations under Stripe → Tax → Registrations;

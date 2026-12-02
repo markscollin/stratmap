@@ -65,7 +65,7 @@ const FAQ = [
 const sectionTitle = { fontSize: 24, fontWeight: 800, letterSpacing: '-.4px', textAlign: 'center', margin: '0 0 28px' } as const
 
 export function LandingPage() {
-  useEffect(() => { document.title = 'StratMap — Map your organisation. Build it deliberately.' }, [])
+  useEffect(() => { document.title = 'Orgsmith — Map your organisation. Build it deliberately.' }, [])
   const isPhone = useIsPhone()
   // On a phone the picture scrolls sideways: start at its middle, where the top of the chart is.
   const frame = useRef<HTMLDivElement>(null)
@@ -122,7 +122,7 @@ export function LandingPage() {
               src={`/landing/chart-${theme}.png`}
               width={1833}
               height={477}
-              alt="An example org chart in StratMap: a chief executive with four direct reports, their teams below them coloured by department, with open and planned roles marked."
+              alt="An example org chart in Orgsmith: a chief executive with four direct reports, their teams below them coloured by department, with open and planned roles marked."
               style={{ width: isPhone ? 820 : '100%', maxWidth: 'none', height: 'auto' }}
             />
           ))}

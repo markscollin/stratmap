@@ -52,7 +52,7 @@ describe('invite email subject', () => {
       })
     } finally { delete process.env.RESEND_API_KEY }
     expect(sentMail).toHaveLength(1)
-    expect(sentMail[0].subject).toBe("You've been invited to a workspace on StratMap")
+    expect(sentMail[0].subject).toBe("You've been invited to a workspace on Orgsmith")
     expect(sentMail[0].subject).not.toMatch(/bank|URGENT/i)
     expect(sentMail[0].html).toContain('Your Bank Security')
     expect(sentMail[0].html).toContain('&lt;b&gt;your&lt;/b&gt;')

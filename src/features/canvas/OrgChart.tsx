@@ -59,7 +59,7 @@ export function OrgChart({ chartId = '', chartName = 'chart', initialNodes = [],
   departments?: Department[]
   readOnly?: boolean
   isPublic?: boolean
-  /** Put the "Made with StratMap" mark on PNG exports. Defaults to the viewer's plan (Free = yes); a share page passes the chart owner's. */
+  /** Put the "Made with Orgsmith" mark on PNG exports. Defaults to the viewer's plan (Free = yes); a share page passes the chart owner's. */
   brandExports?: boolean
   /** Called after people were imported into this chart, so the page can reload it. */
   onImported?: () => void

@@ -12,7 +12,7 @@ interface ChecklistState {
 
 const STEPS = [
   { key: 'chart',  title: 'Build your first chart',  body: 'Create a chart with at least 3 roles, or import your people from a spreadsheet.', cta: 'Open charts',  path: '/charts' },
-  { key: 'invite', title: 'Invite a teammate',        body: 'StratMap works best with HR, finance and leadership looking at the same chart.',    cta: 'Invite',       path: '/settings' },
+  { key: 'invite', title: 'Invite a teammate',        body: 'Orgsmith works best with HR, finance and leadership looking at the same chart.',    cta: 'Invite',       path: '/settings' },
   { key: 'share',  title: 'Share a chart',            body: 'Turn on a public link so anyone can view a chart without signing in.',              cta: 'Pick a chart', path: '/charts' },
 ] as const
 
@@ -46,7 +46,7 @@ export function OnboardingChecklist() {
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
         <div>
-          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>Get started with StratMap</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>Get started with Orgsmith</h2>
           <p data-testid="checklist-progress" style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{done} of {STEPS.length} done</p>
         </div>
         {canAdmin && (

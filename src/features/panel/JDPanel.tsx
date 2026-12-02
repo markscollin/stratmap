@@ -317,7 +317,7 @@ export function JDPanel({ node, allNodes = [], onClose, onEditNode, onAddReport,
                 <div style={{ marginTop: 12 }}>
                   <button
                     onClick={() => { if (node) void initJD(node.id) }}
-                    style={{ padding: '7px 16px', background: 'var(--brand)', border: 'none', borderRadius: 8, color: '#fff', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                    style={{ padding: '7px 16px', background: 'var(--brand-fill)', border: 'none', borderRadius: 8, color: '#fff', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                   >
                     Retry
                   </button>

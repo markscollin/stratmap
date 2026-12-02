@@ -481,7 +481,7 @@ under 150 kB gzipped of JS. Record before and after here.
 
 **Problem (reported).** `src/pages/SharePage.tsx:27-46` decodes any token longer than 20 characters in the
 browser (`src/utils/shareLink.ts:69`). Old links survive `isPublic: false`, and anyone can craft
-`/share/<blob>` that shows an arbitrary chart on the StratMap domain.
+`/share/<blob>` that shows an arbitrary chart on the Orgsmith domain.
 **Fix.** Remove the decoder and `shareLink.ts`; show "This link is no longer supported". Nothing generates
 these links any more. Update `SharePage.test.tsx` and the share-link note in `CLAUDE.md`.
 
@@ -577,7 +577,7 @@ to open, arrow keys along reporting lines. Items 1 to 3 are the launch-relevant 
 - [ ] Open (left over from R-18)
 
 **Problem.** The landing page is copy only. The backlog asked for a real screenshot or a live read-only demo chart above the fold.
-**Suggested fix.** Create a public sample chart in a StratMap-owned workspace and embed it with `/embed/<code>` in an iframe on `/` (the route and its framing headers already exist), or ship a screenshot taken from the e2e browser. Needs the owner's say on which chart to show. Also `sales@stratmap.app` depends on O-03.
+**Suggested fix.** Create a public sample chart in a Orgsmith-owned workspace and embed it with `/embed/<code>` in an iframe on `/` (the route and its framing headers already exist), or ship a screenshot taken from the e2e browser. Needs the owner's say on which chart to show. Also `sales@stratmap.app` depends on O-03.
 
 ### R-38 Job descriptions are orphaned when a role is deleted
 - [x] Done 2026-11-13: delete removes the JD rows in the same atomic batch and keeps them in the 3-day `deleted_nodes` copy (jsonb, so **no migration**; the old copies restore fine without them); restore puts them back with real dates. A first JD save for a role that is not in the chart is now 404, so a late autosave cannot orphan one. Existing orphans: **not a one-off migration** (the backlog's suggestion) but the daily purge, which also catches future ones, and only touches rows older than a day so a JD written just before its role finished saving is safe. Privacy text mentions the JD. Tests: `node-trash.test.ts` (6 new), e2e in `canvas-saves.spec.ts`.
@@ -596,7 +596,7 @@ to open, arrow keys along reporting lines. Items 1 to 3 are the launch-relevant 
 - **`pdf-export` and `auto-layout` are client-only gates: accepted**, there is no server route to guard (they run in the browser on data the person can already read).
 - **Unique index** `workspace_members_workspace_user_uq` (migration 0015). The migration first removes existing duplicates, keeping the highest role, then the earliest join, then the lowest id. The invite-accept insert uses `onConflictDoNothing`. Seat cap, chart count, one-sample and one-owned-workspace remain check-then-insert (accepted: the worst case is one extra seat or chart, never a data leak).
 - **Invites by a departed member** are revoked and logged (`invite.revoked`, `reason: 'inviter-left'`) when the member is removed, leaves, or deletes their account (`revokeInvitesSentBy`).
-- **Invite email:** the subject is fixed text ("You've been invited to a workspace on StratMap"), so neither the inviter nor the workspace can put their words in it; they stay in the (escaped) body. Free workspaces get 3 invite requests an hour, paid ones 10.
+- **Invite email:** the subject is fixed text ("You've been invited to a workspace on Orgsmith"), so neither the inviter nor the workspace can put their words in it; they stay in the (escaped) body. Free workspaces get 3 invite requests an hour, paid ones 10.
 - **`sendBillingReceipt`** was unwired and unescaped: deleted.
 
 ### R-34 Small client gaps

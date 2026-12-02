@@ -558,7 +558,7 @@ function Switch({ on, onClick, label, disabled }: { on: boolean; onClick: () => 
       role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={onClick}
       style={{
         width: 42, height: 24, borderRadius: 12, flexShrink: 0,
-        background: on ? 'var(--brand)' : 'var(--input-bg)',
+        background: on ? 'var(--brand-fill)' : 'var(--input-bg)',
         border: `1px solid ${on ? 'var(--brand)' : 'var(--border)'}`,
         cursor: disabled ? 'default' : 'pointer', position: 'relative', transition: 'all .2s', opacity: disabled ? 0.5 : 1,
       }}

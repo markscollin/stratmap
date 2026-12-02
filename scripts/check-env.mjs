@@ -46,6 +46,7 @@ const RULES = [
   ['warn', 'SENTRY_DSN', startsWith('https://'), 'server errors are not reported without it'],
   ['warn', 'VITE_SENTRY_DSN', startsWith('https://'), 'browser errors are not reported without it (build-time variable)'],
   ['warn', 'EMAIL_FROM', (v) => v.includes('@') || 'should contain an address', 'sender of every email; the default may not be on your verified domain'],
+  ['info', 'EMAIL_REPLY_TO', (v) => v.includes('@') || 'should be an email address', 'where replies to every email go (e.g. support@); without it replies go to the EMAIL_FROM address'],
   ['warn', 'VITE_SUPPORT_EMAIL', (v) => v.includes('@') || 'should be an email address', 'shown on the payment-received page when the plan has not changed'],
   ['block', 'BILLING_ALERT_EMAIL', (v) => v.includes('@') || 'should be an email address', 'your own address: refunds and disputes in Stripe are emailed here (they are always sent to Sentry too)'],
   ['info', 'VITE_SALES_EMAIL', (v) => v.includes('@') || 'should be an email address', 'where "Talk to sales" on the pricing page goes (else VITE_SUPPORT_EMAIL; with neither the button is hidden; build-time)'],

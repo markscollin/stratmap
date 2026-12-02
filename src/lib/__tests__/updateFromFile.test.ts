@@ -123,7 +123,7 @@ describe('buildUpdatePlan: what changes', () => {
     ])
   })
 
-  it('keeps open and planned roles made in StratMap, and removes people or file roles the file lacks', () => {
+  it('keeps open and planned roles made in Orgsmith, and removes people or file roles the file lacks', () => {
     const current = chart()
     current.nodes.push(node('p', { name: 'Analyst', title: 'Analyst', status: 'planned' }))                 // planned here: kept
     current.nodes.push(node('q', { name: 'Recruiter', title: 'Recruiter', status: 'open', externalId: '8' })) // came from a file: gone

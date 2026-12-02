@@ -201,7 +201,7 @@ function DeptSelect({ value, onChange, chartDepartments = [] }: {
                   disabled={!newName.trim() || saving}
                   style={{
                     flex: 2, padding: '6px', fontSize: 12, fontWeight: 600,
-                    background: newName.trim() ? 'var(--brand)' : 'var(--raised)',
+                    background: newName.trim() ? 'var(--brand-fill)' : 'var(--raised)',
                     border: 'none', borderRadius: 6,
                     color: newName.trim() ? '#fff' : 'var(--dim)',
                     cursor: newName.trim() ? 'pointer' : 'default',
@@ -269,7 +269,7 @@ function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: bool
   return (
     <button type="button" role="switch" aria-checked={value} aria-label={label} onClick={() => onChange(!value)} style={{
       width: 42, height: 24, borderRadius: 12, border: 'none', cursor: 'pointer',
-      background: value ? 'var(--brand)' : 'var(--raised)',
+      background: value ? 'var(--brand-fill)' : 'var(--raised)',
       position: 'relative', transition: 'background .2s', flexShrink: 0,
     }}>
       <span style={{

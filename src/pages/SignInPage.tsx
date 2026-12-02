@@ -50,7 +50,7 @@ function Logo() {
         fontSize: 14, fontWeight: 800, color: '#fff',
         boxShadow: '0 4px 14px var(--brand-glow)',
       }}>SM</div>
-      <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px' }}>StratMap</span>
+      <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px' }}>Orgsmith</span>
     </div>
   )
 }

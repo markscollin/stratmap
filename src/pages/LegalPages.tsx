@@ -12,13 +12,13 @@ const privacyEmail = () => fact('privacyEmail', 'privacy@yourdomain')
 const legalEmail = () => fact('legalEmail', 'legal@yourdomain')
 
 function LegalShell({ title, children }: { title: string; children: ReactNode }) {
-  useEffect(() => { document.title = `${title} — StratMap` }, [title])
+  useEffect(() => { document.title = `${title} — Orgsmith` }, [title])
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)' }}>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '48px 24px 80px' }}>
         <Link to="/" style={{ fontSize: 18, fontWeight: 800, color: 'var(--brand)', textDecoration: 'none', letterSpacing: '-.3px' }}>
-          StratMap
+          Orgsmith
         </Link>
 
         <h1 style={{ fontSize: 32, fontWeight: 800, margin: '28px 0 6px' }}>{title}</h1>
@@ -57,7 +57,7 @@ export function LegalFooter() {
       <Link to="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Home</Link>
       <Link to="/privacy" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Privacy Policy</Link>
       <Link to="/terms" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Terms of Service</Link>
-      <span style={{ marginLeft: 'auto' }}>© {new Date().getFullYear()} StratMap</span>
+      <span style={{ marginLeft: 'auto' }}>© {new Date().getFullYear()} Orgsmith</span>
     </div>
   )
 }
@@ -66,7 +66,7 @@ export function PrivacyPage() {
   return (
     <LegalShell title="Privacy Policy">
       <p>
-        This Privacy Policy explains how {company()} (“StratMap”, “we”, “us”) collects, uses, and
+        This Privacy Policy explains how {company()} (“Orgsmith”, “we”, “us”) collects, uses, and
         protects your information when you use our org-charting and people-planning service (the “Service”).
       </p>
 
@@ -148,7 +148,7 @@ export function TermsPage() {
   return (
     <LegalShell title="Terms of Service">
       <p>
-        These Terms of Service (“Terms”) govern your access to and use of StratMap (the “Service”) provided by
+        These Terms of Service (“Terms”) govern your access to and use of Orgsmith (the “Service”) provided by
         {company()}. By using the Service, you agree to these Terms.
       </p>
 

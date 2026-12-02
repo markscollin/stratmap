@@ -6,6 +6,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useUIStore } from '../../store'
 import { usePlanLimits } from '../../hooks/usePlanLimits'
 import { PlanBadge } from '../ui/FeatureLock'
+import { LogoMark } from '../ui/LogoMark'
 import type { PaidFeature } from '../../lib/plans'
 
 const NAV_ITEMS: { path: string; label: string; Icon: LucideIcon; feature?: PaidFeature }[] = [
@@ -89,17 +90,12 @@ export function Sidebar({ drawer = false, onNavigate }: { drawer?: boolean; onNa
         borderBottom: '1px solid var(--border)',
         flexShrink: 0,
       }}>
-        <div style={{
-          width: 32, height: 32, borderRadius: 8, flexShrink: 0,
-          background: 'var(--grad-brand)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontWeight: 800, fontSize: 13, color: '#fff', letterSpacing: '-.5px',
-        }}>SM</div>
+        <LogoMark size={32} title={sidebarCollapsed ? 'Orgsmith' : undefined} />
         {!sidebarCollapsed && (
           <span style={{
             fontWeight: 800, fontSize: 16, color: 'var(--text)',
             whiteSpace: 'nowrap', letterSpacing: '-.4px',
-          }}>StratMap</span>
+          }}>Orgsmith</span>
         )}
       </div>
 

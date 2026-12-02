@@ -1,5 +1,5 @@
 // The currency salary fields start on (R-65): the one this browser last used for a salary (job description or planned hire),
-// else GBP, the currency StratMap prices in. A convenience only: every saved salary carries its own currency.
+// else GBP, the currency Orgsmith prices in. A convenience only: every saved salary carries its own currency.
 const KEY = 'stratmap_headcount_currency' // the headcount form's key, kept so a currency already remembered there carries over
 export const DEFAULT_SALARY_CURRENCY = 'GBP'
 

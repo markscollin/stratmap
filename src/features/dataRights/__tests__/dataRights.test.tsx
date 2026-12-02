@@ -52,11 +52,11 @@ describe('Settings → data rights (roadmap 4.2)', () => {
     setup('admin')
     expect(screen.queryByRole('button', { name: /delete workspace/i })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /all data \(json\)/i }))
-    await waitFor(() => expect(downloadText).toHaveBeenCalledWith('stratmap-workspace.json', 'file contents', 'application/json'))
+    await waitFor(() => expect(downloadText).toHaveBeenCalledWith('orgsmith-workspace.json', 'file contents', 'application/json'))
     expect(api.getText).toHaveBeenCalledWith('/api/workspace/export')
     fireEvent.click(screen.getByRole('button', { name: /all roles \(csv\)/i }))
     await waitFor(() => expect(api.getText).toHaveBeenCalledWith('/api/workspace/export?format=csv'))
-    expect(downloadText).toHaveBeenLastCalledWith('stratmap-roles.csv', 'file contents', 'text/csv;charset=utf-8')
+    expect(downloadText).toHaveBeenLastCalledWith('orgsmith-roles.csv', 'file contents', 'text/csv;charset=utf-8')
   })
 
   it('the owner must type the exact workspace name before the delete button works', async () => {
@@ -196,7 +196,7 @@ describe('version history download', () => {
     fireEvent.change(screen.getByLabelText(/Saved versions of a chart/), { target: { value: 'c2' } })
     fireEvent.click(screen.getByRole('button', { name: /Version history/ }))
     await waitFor(() => expect(api.getText).toHaveBeenCalledWith('/api/workspace/export?format=versions&chartId=c2'))
-    await waitFor(() => expect(downloadText).toHaveBeenCalledWith('stratmap-versions-plan-b.json', 'file contents', 'application/json'))
+    await waitFor(() => expect(downloadText).toHaveBeenCalledWith('orgsmith-versions-plan-b.json', 'file contents', 'application/json'))
   })
 
   it('is not offered to editors', async () => {

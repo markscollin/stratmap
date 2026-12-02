@@ -245,7 +245,7 @@ function CardMenu({ onEdit, onDuplicate, onDelete }: {
 // ─── Main view ────────────────────────────────────────────────────────────────
 
 export function RolesView() {
-  useEffect(() => { document.title = 'StratMap — Roles' }, [])
+  useEffect(() => { document.title = 'Orgsmith — Roles' }, [])
   const [tab,         setTab]         = useState<RoleTab>('templates')
   const [search,      setSearch]      = useState('')
   const [searchInput, setInput]       = useState('')

@@ -11,6 +11,8 @@
   --brand:        #0EA5E9;
   --brand-bg:     rgba(14,165,233,0.12);
   --brand-glow:   rgba(14,165,233,0.30);
+  /* Fill behind white text or a white knob: 5.9:1 with white (#0EA5E9 is only 2.77:1). --brand stays for text, lines and focus. */
+  --brand-fill:   #0369A1;
   --success:      #10B981;
   --success-bg:   rgba(16,185,129,0.12);
   --warn:         #F59E0B;
@@ -27,7 +29,7 @@
   --input-bg:     rgba(148,163,184,0.08);
   --shadow:       0 16px 48px rgba(0,0,0,0.60);
   --shadow-sm:    0 2px 12px rgba(0,0,0,0.35);
-  --grad-brand:   linear-gradient(135deg,#0EA5E9,#0369A1);
+  --grad-brand:   linear-gradient(135deg,#0369A1,#075985);
   --grad-purple:  linear-gradient(135deg,#8B5CF6,#6D28D9);
   --grad-success: linear-gradient(135deg,#10B981,#059669);
   --grad-warn:    linear-gradient(135deg,#F59E0B,#D97706);
@@ -43,6 +45,7 @@
   --brand:        #0284C7;
   --brand-bg:     rgba(2,132,199,0.08);
   --brand-glow:   rgba(2,132,199,0.25);
+  --brand-fill:   #0369A1;
   --success:      #059669;
   --success-bg:   rgba(5,150,105,0.08);
   --warn:         #D97706;
@@ -59,7 +62,7 @@
   --input-bg:     rgba(15,23,42,0.04);
   --shadow:       0 16px 48px rgba(0,0,0,0.12);
   --shadow-sm:    0 2px 12px rgba(0,0,0,0.07);
-  --grad-brand:   linear-gradient(135deg,#0284C7,#0369A1);
+  --grad-brand:   linear-gradient(135deg,#0369A1,#075985);
   --grad-purple:  linear-gradient(135deg,#7C3AED,#5B21B6);
   --grad-success: linear-gradient(135deg,#059669,#047857);
   --grad-warn:    linear-gradient(135deg,#D97706,#B45309);

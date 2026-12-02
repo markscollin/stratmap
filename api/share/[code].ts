@@ -50,7 +50,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       db.select().from(departments).where(eq(departments.chartId, chart.id)),
     ])
 
-    // Free workspaces' share pages carry the "Made with StratMap" mark (roadmap 2.6). Only this boolean
+    // Free workspaces' share pages carry the "Made with Orgsmith" mark (roadmap 2.6). Only this boolean
     // is exposed, never the plan itself.
     const plan = await getEffectivePlan(chart.workspaceId)
     const branding = !plan || showsBranding(plan.tier)

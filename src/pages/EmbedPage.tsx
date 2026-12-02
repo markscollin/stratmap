@@ -45,7 +45,7 @@ export function EmbedPage() {
 
   const nodes = useMemo(() => (data ? applyEmbedOptions(data.nodes, options) : []), [data, options])
 
-  useEffect(() => { if (data) document.title = `${data.name} — StratMap` }, [data])
+  useEffect(() => { if (data) document.title = `${data.name} — Orgsmith` }, [data])
 
   if (error || !data) {
     return (
@@ -64,7 +64,7 @@ export function EmbedPage() {
           href={`/share/${code}`} target="_blank" rel="noopener noreferrer" data-testid="embed-branding"
           style={{ position: 'absolute', bottom: 8, right: 8, zIndex: 20, fontSize: 11, color: 'var(--muted)', textDecoration: 'none', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12, padding: '3px 10px' }}
         >
-          Made with <strong style={{ color: 'var(--brand)' }}>StratMap</strong>
+          Made with <strong style={{ color: 'var(--brand)' }}>Orgsmith</strong>
         </a>
       )}
     </div>

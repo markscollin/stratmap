@@ -43,9 +43,9 @@ describe('GET /api/share-page', () => {
     expect(res._status).toBe(200)
     expect(res._headers['Content-Type']).toMatch(/text\/html/)
     const page = html(res)
-    expect(page).toContain('<title>Q3 Hiring Plan · StratMap</title>')
-    expect(page).toContain('<meta property="og:title" content="Q3 Hiring Plan · StratMap" />')
-    expect(page).toContain('Org chart with 1 role. View it on StratMap.')
+    expect(page).toContain('<title>Q3 Hiring Plan · Orgsmith</title>')
+    expect(page).toContain('<meta property="og:title" content="Q3 Hiring Plan · Orgsmith" />')
+    expect(page).toContain('Org chart with 1 role. View it on Orgsmith.')
     expect(page).toContain(`<meta property="og:url" content="https://app.example.com/share/${CODE}" />`)
     expect(page).toContain('<meta property="og:image" content="https://app.example.com/og-image.png" />')
     expect(page).toContain('<div id="root">')              // the React app still mounts
@@ -89,7 +89,7 @@ describe('GET /api/share-page', () => {
     await testDb.delete(schema.sharedLinks)
     const revoked = await generic(CODE)
 
-    expect(unknown).toContain('Shared org chart · StratMap')
+    expect(unknown).toContain('Shared org chart · Orgsmith')
     expect(unknown).not.toContain('Q3 Hiring Plan')
     expect(priv).toBe(unknown)
     expect(expired).toBe(unknown)
@@ -100,7 +100,7 @@ describe('GET /api/share-page', () => {
     for (const code of ['x'.repeat(400), "x' OR 1=1 --", '', null]) {
       const res = await get(code)
       expect(res._status).toBe(200)
-      expect(html(res)).toContain('Shared org chart · StratMap')
+      expect(html(res)).toContain('Shared org chart · Orgsmith')
       expect(html(res)).toContain('<div id="root">')
     }
   })
@@ -110,7 +110,7 @@ describe('GET /api/share-page', () => {
     for (let i = 0; i < 120; i++) await get(CODE, { headers })
     const res = await get(CODE, { headers })
     expect(res._status).toBe(200)
-    expect(html(res)).toContain('Shared org chart · StratMap')
+    expect(html(res)).toContain('Shared org chart · Orgsmith')
     expect(html(res)).not.toContain('Q3 Hiring Plan')
   })
 

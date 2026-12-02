@@ -32,7 +32,7 @@ export function PricingPage() {
   const { currentTier } = usePlanLimits()
   const signedIn = useUserStore(s => s.isAuthenticated)
 
-  useEffect(() => { document.title = 'Pricing — StratMap' }, [])
+  useEffect(() => { document.title = 'Pricing — Orgsmith' }, [])
 
   // Every number comes from plans.ts (R-63), so the cards cannot drift from what the server enforces.
   const charts = (l: PlanLimits) => (l.maxCharts < 0 ? 'Unlimited org charts' : l.maxCharts === 1 ? '1 org chart' : `Up to ${l.maxCharts} org charts`)

@@ -19,7 +19,7 @@ const SALARY_PARTS: Record<string, string> = { salaryBandMin: 'minimum', salaryB
 const HEADCOUNT_PARTS: Record<string, string> = { salaryMin: 'minimum', salaryMax: 'maximum', salaryCurrency: 'currency' }
 
 export function actorLabel(e: AuditEventView): string {
-  if (e.actor.userId === 'system') return 'StratMap' // the daily jobs (e.g. the scheduled BambooHR sync, R-78)
+  if (e.actor.userId === 'system') return 'Orgsmith' // the daily jobs (e.g. the scheduled BambooHR sync, R-78)
   return e.actor.name || e.actor.email || 'A former member'
 }
 

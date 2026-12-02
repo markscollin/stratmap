@@ -1,4 +1,4 @@
-# StratMap: Product Review & Roadmap to Production
+# Orgsmith: Product Review & Roadmap to Production
 
 *Review date: 2026-11-04. Based on a read of the codebase at commit `80e4cb3`.*
 
@@ -133,7 +133,7 @@ Each item lists **what to do** and **done when**. Effort: **S** ≤ ½ day, **M*
 | 2.3 | **Product analytics** (PostHog). Track the funnel: sign-up → workspace → first chart → 10 nodes → invite → share → upgrade. **Code done 2026-11-06** (server-side, consent-gated; see CLAUDE.md). Owner: create the PostHog project (EU), set `POSTHOG_KEY` in Vercel, build the funnel insight. | W20 | S | Funnel dashboard live. |
 | 2.4 | **Edit conflict safety.** Add optimistic concurrency (a `revision` check on structural writes → 409 + "chart changed, reload"; moving boxes is exempt). **Done 2026-11-06** (see CLAUDE.md). This is the cheap step before full real-time collaboration. | W12 | M | Two tabs can't silently overwrite each other. |
 | 2.5 | **SEO/social:** meta description, OG/Twitter tags, OG image; per-share-link OG via an edge function that renders the chart name; `sitemap.xml`/`robots.txt`; prerender `/`, `/pricing`, `/privacy`, `/terms`. Replace the `404.html` SPA hack with Vercel `rewrites`. **Done 2026-11-06** (see CLAUDE.md; `/pricing` made public; prerender is head-only). Owner: set `APP_URL` once there is a custom domain, and after the first deploy check a deep link and a Slack unfurl. | W15 | M | A share link unfurls with a preview in Slack. |
-| 2.6 | **Free-tier PNG watermark** "Made with StratMap" (already in the Phase 2 backlog). Free shares link back to the landing page. **Done 2026-11-06** (PNG mark + share-page footer, Free only). | — | S | A free-plan export shows the watermark. |
+| 2.6 | **Free-tier PNG watermark** "Made with Orgsmith" (already in the Phase 2 backlog). Free shares link back to the landing page. **Done 2026-11-06** (PNG mark + share-page footer, Free only). | — | S | A free-plan export shows the watermark. |
 | 2.7 | **Onboarding polish:** a checklist (import or add people → invite → share), useful empty states, a sample chart people can delete. **Done 2026-11-06** (see CLAUDE.md: opt-in marked sample that doesn't count toward the plan, checklist ticking from real data, empty states). | W11 | M | Activation rate is measurable via 2.3. |
 | 2.8 | **Mobile:** read-only canvas plus a responsive sidebar and share page. | — | M | A share link is usable on a phone. **Done 2026-11-06** (drawer navigation, view-only touch canvas with pan and pinch, share page, Dashboard and Charts reflow; Roles/Headcount/Settings only scroll). |
 

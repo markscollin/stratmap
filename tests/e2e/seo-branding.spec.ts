@@ -2,7 +2,7 @@ import { test, expect, type BrowserContext, type Page } from '@playwright/test'
 import fs from 'node:fs'
 import { testUser, signedInContext, onboard, createChart } from './helpers'
 
-// Roadmap 2.5 + 2.6 on a Free workspace: share-link previews, the share page's "Made with StratMap",
+// Roadmap 2.5 + 2.6 on a Free workspace: share-link previews, the share page's "Made with Orgsmith",
 // and the mark on PNG exports.
 let ctx: BrowserContext
 let page: Page
@@ -24,7 +24,7 @@ test.describe.serial('previews and branding (Free plan)', () => {
   })
   test.afterAll(async () => { await ctx?.close() })
 
-  test('a PNG export of a Free chart carries the Made with StratMap mark', async () => {
+  test('a PNG export of a Free chart carries the Made with Orgsmith mark', async () => {
     await page.getByTitle('Export', { exact: true }).click()
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Export as PNG' }).click()
@@ -47,7 +47,7 @@ test.describe.serial('previews and branding (Free plan)', () => {
     expect(bright).toBeGreaterThan(40)
   })
 
-  test('the public share page of a Free workspace shows Made with StratMap, linking to the landing page', async ({ browser }) => {
+  test('the public share page of a Free workspace shows Made with Orgsmith, linking to the landing page', async ({ browser }) => {
     await page.getByTitle('Share settings').click()
     await page.getByTestId('share-toggle').click()
     const field = page.getByTestId('share-url')
@@ -68,8 +68,8 @@ test.describe.serial('previews and branding (Free plan)', () => {
     expect(res.status()).toBe(200)
     expect(res.headers()['x-robots-tag']).toContain('noindex')
     const html = await res.text()
-    expect(html).toContain(`<meta property="og:title" content="${CHART} · StratMap" />`)
-    expect(html).toMatch(/Org chart with 1 role\. View it on StratMap\./)
+    expect(html).toContain(`<meta property="og:title" content="${CHART} · Orgsmith" />`)
+    expect(html).toMatch(/Org chart with 1 role\. View it on Orgsmith\./)
     expect(html).toContain('<meta name="robots" content="noindex, nofollow" />')
     expect(html).toContain('<div id="root">')
     expect(html).not.toContain('Secret Person')
@@ -80,7 +80,7 @@ test.describe.serial('previews and branding (Free plan)', () => {
     await page.getByTestId('share-toggle').click() // back to private
     await expect(page.getByTestId('share-url')).toBeHidden()
     const html = await (await page.request.get(`/api/share-page?code=${code}`)).text()
-    expect(html).toContain('Shared org chart · StratMap')
+    expect(html).toContain('Shared org chart · Orgsmith')
     expect(html).not.toContain(CHART)
   })
 })

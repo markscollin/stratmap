@@ -10,7 +10,7 @@ const original: LegalDetails = { ...LEGAL }
 afterEach(() => { Object.assign(LEGAL, original) })
 
 const FILLED: LegalDetails = {
-  companyName: 'Acme StratMap Ltd',
+  companyName: 'Acme Orgsmith Ltd',
   address: '1 High Street, London, EC1A 1AA',
   privacyEmail: 'privacy@acme.test',
   legalEmail: 'legal@acme.test',
@@ -52,7 +52,7 @@ describe('legal pages once the details are filled in', () => {
   it('use the owner\'s facts', () => {
     Object.assign(LEGAL, FILLED)
     const privacy = text(<PrivacyPage />)
-    expect(privacy).toContain('Acme StratMap Ltd')
+    expect(privacy).toContain('Acme Orgsmith Ltd')
     expect(privacy).toContain('privacy@acme.test')
     expect(privacy).toContain('1 High Street, London, EC1A 1AA')
     expect(privacy).toContain('Last updated: 1 January 2027')

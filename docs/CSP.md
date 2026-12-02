@@ -6,7 +6,7 @@ Page URLs are cut to origin plus first path segment, so invite tokens and share 
 
 ## Steps (the code part is done; the rest needs the production domain and Clerk)
 
-1. **After O-01 and O-03** (production Clerk instance, custom domain): add Clerk's production hosts to `script-src`, `connect-src` and `frame-src`
+1. **Done in code for `orgsmith.app`** (`https://clerk.orgsmith.app` is in both blocks). If the production Clerk instance shows a different Frontend API host, add Clerk's production hosts to `script-src`, `connect-src` and `frame-src`
    in **both** copies of the policy in `vercel.json` (`https://clerk.<your-domain>`; the dev entry `https://*.clerk.accounts.dev` can stay or go).
    A test fails if the two copies drift apart (they differ only in `frame-ancestors`).
 2. Deploy and use the product for about a week, including sign-in, checkout and the share and embed pages.

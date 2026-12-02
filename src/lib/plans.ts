@@ -46,7 +46,7 @@ export const PLAN_PRICES = {
 } as const
 
 /**
- * Free workspaces carry a "Made with StratMap" mark on PNG exports and on public share pages
+ * Free workspaces carry a "Made with Orgsmith" mark on PNG exports and on public share pages
  * (roadmap 2.6). Every paid tier is without it. PDF is already paid-only and CSV is data, so
  * neither is marked.
  */

@@ -1,4 +1,4 @@
-# StratMap
+# Orgsmith
 
 A collaborative org chart and people planning tool. Build, visualize, and manage your organization structure in real-time.
 
@@ -76,4 +76,4 @@ npm run build       # Production build
 
 ## License
 
-Internal project — Anthropic/StratMap team only.
+Internal project — Anthropic/Orgsmith team only.

@@ -498,7 +498,7 @@ function DeptManagerModal({ onClose }: { onClose: () => void }) {
           />
           <button onClick={handleCreate} disabled={!newName.trim() || saving} style={{
             padding: '8px 14px', fontSize: 13, fontWeight: 600,
-            background: newName.trim() ? 'var(--brand)' : 'var(--raised)',
+            background: newName.trim() ? 'var(--brand-fill)' : 'var(--raised)',
             border: 'none', borderRadius: 8, color: newName.trim() ? '#fff' : 'var(--dim)',
             cursor: newName.trim() ? 'pointer' : 'default',
           }}>{saving ? '…' : 'Add'}</button>
@@ -633,8 +633,8 @@ function ChartFilter({ value, onChange }: { value: Set<string>; onChange: (v: Se
               >
                 <span style={{
                   width: 14, height: 14, borderRadius: 3,
-                  background: value.has(c.id) ? 'var(--brand)' : 'transparent',
-                  border: `1.5px solid ${value.has(c.id) ? 'var(--brand)' : 'var(--border)'}`,
+                  background: value.has(c.id) ? 'var(--brand-fill)' : 'transparent',
+                  border: `1.5px solid ${value.has(c.id) ? 'var(--brand-fill)' : 'var(--border)'}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                 }}>
                   {value.has(c.id) && <Check size={9} color="#fff" />}
@@ -671,7 +671,7 @@ export function HeadcountView() {
   const [showDeptManager, setShowDeptManager] = useState(false)
 
   useEffect(() => {
-    document.title = 'StratMap — Headcount'
+    document.title = 'Orgsmith — Headcount'
     fetch()
     fetchDepts()
   }, []) // eslint-disable-line

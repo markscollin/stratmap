@@ -44,7 +44,7 @@ Create two monitors on your real domain (or the `*.vercel.app` URL until you hav
 
 | Monitor | URL | Pass when |
 |---|---|---|
-| Site | `https://<domain>/` | status 200 and the page contains `StratMap` |
+| Site | `https://<domain>/` | status 200 and the page contains `Orgsmith` |
 | API | `https://<domain>/api/health` | status 200 and the body contains `"status":"ok"` |
 
 Settings worth choosing: check every **3 minutes**; alert only after **2 failed checks in a row** (stops one-off blips from waking you);

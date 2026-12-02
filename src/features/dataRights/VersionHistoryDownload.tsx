@@ -25,7 +25,7 @@ export function VersionHistoryDownload({ disabled, onError }: { disabled: boolea
     try {
       const text = await api.getText(`/api/workspace/export?format=versions&chartId=${encodeURIComponent(selected.id)}`)
       const slug = selected.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'chart'
-      downloadText(`stratmap-versions-${slug}.json`, text, 'application/json')
+      downloadText(`orgsmith-versions-${slug}.json`, text, 'application/json')
     } catch (err) {
       onError(err instanceof ApiError ? err.userMessage : 'Could not download the version history')
     } finally { setBusy(false) }

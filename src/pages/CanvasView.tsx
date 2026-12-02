@@ -98,7 +98,7 @@ export function CanvasView() {
 
   useEffect(() => {
     const name = fullChart?.name ?? chartMeta?.name
-    document.title = name ? `${name} — StratMap` : 'StratMap'
+    document.title = name ? `${name} — Orgsmith` : 'Orgsmith'
   }, [fullChart?.name, chartMeta?.name])
 
   if (loading) {

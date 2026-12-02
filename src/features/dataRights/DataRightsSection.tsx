@@ -38,7 +38,7 @@ export function DataRightsSection() {
     setBusy(kind); setError(null)
     try {
       const text = await api.getText(kind === 'csv' ? '/api/workspace/export?format=csv' : '/api/workspace/export')
-      downloadText(kind === 'csv' ? 'stratmap-roles.csv' : 'stratmap-workspace.json', text, kind === 'csv' ? 'text/csv;charset=utf-8' : 'application/json')
+      downloadText(kind === 'csv' ? 'orgsmith-roles.csv' : 'orgsmith-workspace.json', text, kind === 'csv' ? 'text/csv;charset=utf-8' : 'application/json')
     } catch (err) { fail(err, 'Could not export the workspace') } finally { setBusy(null) }
   }
 

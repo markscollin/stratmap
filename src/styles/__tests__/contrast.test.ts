@@ -44,3 +44,29 @@ describe('theme contrast (WCAG AA 4.5:1 for text)', () => {
     })
   }
 })
+
+// Brand review (2026-11-28): white text or a white switch knob on the bright brand blue was 2.77:1. Fills behind white use
+// --brand-fill, and both stops of --grad-brand must also hold 4.5:1, so a button is readable wherever the gradient lands.
+describe('white on the brand fills (WCAG AA 4.5:1)', () => {
+  for (const [name, theme] of [['dark', dark], ['light', light]] as const) {
+    it(`${name}: white on --brand-fill`, () => {
+      expect(contrast('#FFFFFF', theme['brand-fill'])).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+  it('every stop of --grad-brand, in both themes', () => {
+    const grads = [...css.matchAll(/--grad-brand:\s*linear-gradient\(([^)]*)\)/g)].map(m => m[1])
+    expect(grads).toHaveLength(2)
+    for (const stop of grads.flatMap(g => g.match(/#[0-9A-Fa-f]{6}/g) ?? [])) {
+      expect(contrast('#FFFFFF', stop), `white on ${stop}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+  it('the email buttons and footer text', () => {
+    const email = fs.readFileSync('api/_lib/email.ts', 'utf8')
+    for (const [, bg] of email.matchAll(/background:(#[0-9A-Fa-f]{6});color:#fff/g)) {
+      expect(contrast('#FFFFFF', bg), `email button ${bg}`).toBeGreaterThanOrEqual(4.5)
+    }
+    for (const [, fg] of email.matchAll(/font-size:1[23]px;color:(#[0-9A-Fa-f]{6})/g)) {
+      expect(contrast(fg, '#FFFFFF'), `email small text ${fg}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})

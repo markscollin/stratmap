@@ -28,7 +28,7 @@ beforeEach(() => orgChartProps.mockClear())
 afterEach(() => vi.unstubAllGlobals())
 
 describe('SharePage branding (roadmap 2.6)', () => {
-  it('Free workspace: shows "Made with StratMap" linking to the landing page, and marks PNG exports', async () => {
+  it('Free workspace: shows "Made with Orgsmith" linking to the landing page, and marks PNG exports', async () => {
     mockShare({ branding: true })
     renderShare()
     const link = await screen.findByTestId('share-branding')

@@ -17,13 +17,13 @@ import { drawWatermark, exportAsPNG, WATERMARK_TEXT } from '../export'
 import { showsBranding } from '../../lib/plans'
 
 describe('drawWatermark', () => {
-  it('writes "Made with StratMap" in the bottom-right corner, inside the image', () => {
+  it('writes "Made with Orgsmith" in the bottom-right corner, inside the image', () => {
     const { canvas, ctx } = canvasOf(1600, 1000)
     drawWatermark(canvas as unknown as HTMLCanvasElement)
     expect(ctx.fillText).toHaveBeenCalledTimes(1)
     const [text, x, y] = ctx.fillText.mock.calls[0] as unknown as [string, number, number]
     expect(text).toBe(WATERMARK_TEXT)
-    expect(text).toBe('Made with StratMap')
+    expect(text).toBe('Made with Orgsmith')
     expect(x).toBeGreaterThan(1600 / 2)
     expect(y).toBeGreaterThan(1000 / 2)
     expect(x + 100).toBeLessThan(1600)
@@ -61,7 +61,7 @@ describe('exportAsPNG', () => {
 
   it('stamps the mark when asked (Free plan)', async () => {
     await exportAsPNG(document.createElement('div'), 'chart', { watermark: true })
-    expect(captured.ctx.fillText).toHaveBeenCalledWith('Made with StratMap', expect.any(Number), expect.any(Number))
+    expect(captured.ctx.fillText).toHaveBeenCalledWith('Made with Orgsmith', expect.any(Number), expect.any(Number))
   })
 
   it('leaves the image clean when not asked (paid plan)', async () => {

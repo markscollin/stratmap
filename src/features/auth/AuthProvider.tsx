@@ -74,7 +74,7 @@ function WorkspaceLoadFailed({ onRetry }: { onRetry: () => void }) {
       <p style={{ fontSize: 14, color: 'var(--muted)', maxWidth: 380, lineHeight: 1.6 }}>
         Nothing has been lost. We couldn't reach the server just now. Check your connection and try again.
       </p>
-      <button onClick={onRetry} style={{ padding: '10px 22px', background: 'var(--brand)', border: 'none', borderRadius: 9, color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>Retry</button>
+      <button onClick={onRetry} style={{ padding: '10px 22px', background: 'var(--brand-fill)', border: 'none', borderRadius: 9, color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>Retry</button>
     </div>
   )
 }

@@ -39,7 +39,7 @@ export function SharePage() {
   }, [token])
 
   useEffect(() => {
-    if (data) document.title = `${data.name} — StratMap`
+    if (data) document.title = `${data.name} — Orgsmith`
   }, [data])
 
   if (error) {
@@ -49,7 +49,7 @@ export function SharePage() {
         height: '100vh', gap: 12, background: 'var(--bg)',
       }}>
         <p style={{ fontSize: 15, color: 'var(--muted)' }}>{error}</p>
-        <a href="/" style={{ fontSize: 13, color: 'var(--brand)' }}>Open StratMap</a>
+        <a href="/" style={{ fontSize: 13, color: 'var(--brand)' }}>Open Orgsmith</a>
       </div>
     )
   }
@@ -92,7 +92,7 @@ export function SharePage() {
         <>
           <span style={{ fontSize: 12, color: 'var(--muted)' }}>Made with</span>
           <a href="/" data-testid="share-branding" style={{ fontSize: 12, fontWeight: 700, color: 'var(--brand)', textDecoration: 'none', letterSpacing: '-.2px' }}>
-            StratMap
+            Orgsmith
           </a>
           <span style={{ fontSize: 12, color: 'var(--dim)' }}>·</span>
         </>

@@ -25,7 +25,7 @@ describe('renderSeoBlock', () => {
   const home = PUBLIC_PAGES[0]
   it('has title, description, canonical, Open Graph and Twitter tags with absolute URLs', () => {
     const block = renderSeoBlock(PUBLIC_PAGES[1], BASE)
-    expect(block).toContain('<title>Pricing — StratMap</title>')
+    expect(block).toContain('<title>Pricing — Orgsmith</title>')
     expect(block).toContain('<meta name="description"')
     expect(block).toContain(`<link rel="canonical" href="${BASE}/pricing" />`)
     expect(block).toContain(`<meta property="og:url" content="${BASE}/pricing" />`)
@@ -67,7 +67,7 @@ describe('injectSeo', () => {
   it('replaces only the marked block', () => {
     const html = `<head><meta charset="utf-8" />\n${SEO_START}\n<title>old</title>\n${SEO_END}\n<script></script></head>`
     const out = injectSeo(html, renderSeoBlock(PUBLIC_PAGES[2], BASE))
-    expect(out).toContain('<title>Privacy Policy — StratMap</title>')
+    expect(out).toContain('<title>Privacy Policy — Orgsmith</title>')
     expect(out).not.toContain('<title>old</title>')
     expect(out.startsWith('<head><meta charset="utf-8" />')).toBe(true)
     expect(out.endsWith('<script></script></head>')).toBe(true)
@@ -110,8 +110,8 @@ describe('sitemap.xml and robots.txt', () => {
 describe('shareMeta', () => {
   it('shows the chart name and role count, nothing else, and is noindex', () => {
     const m = shareMeta('abc123', { name: 'Q3 Hiring Plan', roleCount: 31 })
-    expect(m.title).toBe('Q3 Hiring Plan · StratMap')
-    expect(m.description).toBe('Org chart with 31 roles. View it on StratMap.')
+    expect(m.title).toBe('Q3 Hiring Plan · Orgsmith')
+    expect(m.description).toBe('Org chart with 31 roles. View it on Orgsmith.')
     expect(m.path).toBe('/share/abc123')
     expect(m.noindex).toBe(true)
   })
@@ -125,7 +125,7 @@ describe('shareMeta', () => {
   })
   it('is generic when there is no chart', () => {
     const m = shareMeta('a', null)
-    expect(m.title).toBe('Shared org chart · StratMap')
+    expect(m.title).toBe('Shared org chart · Orgsmith')
     expect(m.description).not.toMatch(/\d+ roles?/)
   })
 })

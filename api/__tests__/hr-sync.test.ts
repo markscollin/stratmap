@@ -217,7 +217,7 @@ describe('preview and Sync now', () => {
 describe('the daily sync', () => {
   const big = Array.from({ length: 20 }, (_, i) => person(String(i + 1), `P${i + 1}`, 'Engineer', i ? '1' : ''))
 
-  it('applies changes for charts with auto-sync on, as StratMap, and skips the rest', async () => {
+  it('applies changes for charts with auto-sync on, as Orgsmith, and skips the rest', async () => {
     await connect({ subdomain: 'acme', apiKey: KEY, autoSync: true })
     expect(await runScheduledHrSyncs()).toMatchObject({ synced: 1, held: 0, failed: 0 })
     const [log] = await testDb.select().from(schema.auditLog).where(eq(schema.auditLog.action, 'chart.synced_from_hr'))

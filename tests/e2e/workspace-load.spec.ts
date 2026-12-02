@@ -29,7 +29,7 @@ test.describe.serial('workspace load', () => {
     fail = false
     await page.getByRole('button', { name: 'Retry' }).click()
     await expect(page.getByTestId('workspace-load-failed')).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: /Welcome to StratMap|Dashboard/ }).first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Welcome to Orgsmith|Dashboard/ }).first()).toBeVisible()
     expect(page.url()).not.toContain('/onboarding')
   })
 
@@ -40,7 +40,7 @@ test.describe.serial('workspace load', () => {
       return route.continue()
     })
     await page.goto('/dashboard')
-    await expect(page.getByRole('heading', { name: /Welcome to StratMap|Dashboard/ }).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByRole('heading', { name: /Welcome to Orgsmith|Dashboard/ }).first()).toBeVisible({ timeout: 15_000 })
     await expect(page.getByTestId('workspace-load-failed')).toHaveCount(0)
     expect(calls).toBeGreaterThanOrEqual(2)
   })

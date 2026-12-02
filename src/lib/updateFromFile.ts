@@ -14,7 +14,7 @@ import { placeUnderManager } from '../features/canvas/addRole'
 //   comments, job descriptions and position stay.
 // - Only columns the file has are changed: a file without a Location column leaves every location alone.
 // - Joiners are new roles, placed under their manager. Leavers are roles the file does not have that are people or came
-//   from a file; open and planned roles made in StratMap (no key) are kept, since an HR export does not list them.
+//   from a file; open and planned roles made in Orgsmith (no key) are kept, since an HR export does not list them.
 // - Reporting lines: a role in the file gets the manager the file names. Its other lines (a dotted line someone drew) stay,
 //   unless they touch a leaver.
 
@@ -54,7 +54,7 @@ export interface UpdatePlan {
   edits: { id: string; label: string; changes: FieldChange[] }[]
   /** Roles in the file that nothing changes. */
   unchanged: number
-  /** Roles not in the file that stay (open and planned roles made in StratMap, or leavers when kept). */
+  /** Roles not in the file that stay (open and planned roles made in Orgsmith, or leavers when kept). */
   kept: number
   matchedBy: { id: number; email: number; name: number }
   hasChanges: boolean

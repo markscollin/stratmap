@@ -29,7 +29,7 @@ export async function alertOwner(subject: string, lines: string[]): Promise<void
 
 export async function handleChargeRefunded(charge: Stripe.Charge): Promise<void> {
   const ws = await workspaceForCustomer(charge.customer)
-  await alertOwner('A StratMap payment was refunded', [
+  await alertOwner('A Orgsmith payment was refunded', [
     `Charge ${charge.id}`, `Refunded ${money(charge.amount_refunded, charge.currency)} of ${money(charge.amount, charge.currency)}`,
     `Workspace ${ws ?? 'unknown'}`,
     'A refund does not change the plan by itself. If the customer should lose access, cancel the subscription in Stripe.',
@@ -44,7 +44,7 @@ export async function handleDisputeCreated(stripe: Stripe, dispute: Stripe.Dispu
       reportError(err, { route: '/api/webhooks/stripe', step: 'dispute-charge-lookup' })
     }
   }
-  await alertOwner('A StratMap payment was disputed', [
+  await alertOwner('A Orgsmith payment was disputed', [
     `Dispute ${dispute.id} on charge ${chargeId ?? 'unknown'}`, `${money(dispute.amount, dispute.currency)}, reason: ${dispute.reason}`,
     `Workspace ${ws ?? 'unknown'}`,
     'Respond with evidence in the Stripe dashboard before the deadline shown there.',

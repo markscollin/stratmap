@@ -28,7 +28,7 @@ export interface ImportFieldInfo {
   field: ImportField
   label: string
   hint: string
-  /** Shown under "Layout and formatting" in the mapping step. Files exported from StratMap carry these. */
+  /** Shown under "Layout and formatting" in the mapping step. Files exported from Orgsmith carry these. */
   advanced?: boolean
 }
 
@@ -317,7 +317,7 @@ export function buildImportPlan(sheet: ParsedSheet, mapping: ColumnMapping, opti
       title = FALLBACK_TITLE
       issue(row, 'warning', `No title, so "${FALLBACK_TITLE}" was used.`)
     }
-    if (vacant) name = title // open roles in StratMap carry their title as the card name
+    if (vacant) name = title // open roles in Orgsmith carry their title as the card name
 
     const rtRaw = cell(r, mapping.roleType)
     let roleType: RoleType | undefined

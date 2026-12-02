@@ -32,7 +32,7 @@ async function main() {
     console.error('usage: npm run check:webhook -- <https://preview-url> <whsec_...> [protection-bypass-secret]')
     process.exit(2)
   }
-  if (/stratmap-seven\.vercel\.app|\/\/(www\.)?stratmap\.app/.test(base)) {
+  if (/stratmap-seven\.vercel\.app|\/\/(www\.)?orgsmith\.app\b/.test(base)) {
     console.error('Refusing to run against what looks like production. Use a preview with Stripe test keys.')
     process.exit(2)
   }

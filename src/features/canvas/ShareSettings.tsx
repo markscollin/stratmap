@@ -150,7 +150,7 @@ export function ShareSettingsBtn({ chartId, isPublic }: { chartId: string; isPub
                 data-testid="share-toggle"
                 style={{
                   width: 38, height: 22, borderRadius: 11,
-                  background: isPublic ? 'var(--brand)' : 'var(--dim)',
+                  background: isPublic ? 'var(--brand-fill)' : 'var(--dim)',
                   border: 'none', cursor: busy ? 'wait' : 'pointer',
                   position: 'relative', transition: 'background .2s',
                   opacity: busy ? 0.6 : 1,
@@ -185,7 +185,7 @@ export function ShareSettingsBtn({ chartId, isPublic }: { chartId: string; isPub
                       onClick={copy}
                       style={{
                         display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px',
-                        background: copied ? 'var(--success-bg)' : 'var(--brand)',
+                        background: copied ? 'var(--success-bg)' : 'var(--brand-fill)',
                         border: 'none', borderRadius: 6,
                         color: copied ? 'var(--success)' : '#fff',
                         fontSize: 11, fontWeight: 600, cursor: 'pointer',

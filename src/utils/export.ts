@@ -18,10 +18,10 @@ async function captureElement(el: HTMLElement, opts: CaptureOptions = {}): Promi
   })
 }
 
-export const WATERMARK_TEXT = 'Made with StratMap'
+export const WATERMARK_TEXT = 'Made with Orgsmith'
 
 /**
- * Stamps the "Made with StratMap" mark into the bottom-right corner of an already captured
+ * Stamps the "Made with Orgsmith" mark into the bottom-right corner of an already captured
  * canvas (roadmap 2.6). It is drawn into the pixels, not added to the page, so it is part of the image.
  * Sized from the canvas so it stays legible on small and large charts.
  */

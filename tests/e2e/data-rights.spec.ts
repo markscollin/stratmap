@@ -19,7 +19,7 @@ test.describe.serial('workspace export, delete and restore', () => {
     const json = page.waitForEvent('download')
     await page.getByRole('button', { name: /all data \(json\)/i }).click()
     const jsonFile = await json
-    expect(jsonFile.suggestedFilename()).toBe('stratmap-workspace.json')
+    expect(jsonFile.suggestedFilename()).toBe('orgsmith-workspace.json')
     const data = JSON.parse(await (await import('node:fs/promises')).readFile((await jsonFile.path())!, 'utf8'))
     expect(data.workspace.name).toBe('Rights Co')
     expect(data.charts.map((c: { name: string }) => c.name)).toContain('Board chart')
@@ -27,7 +27,7 @@ test.describe.serial('workspace export, delete and restore', () => {
 
     const csv = page.waitForEvent('download')
     await page.getByRole('button', { name: /all roles \(csv\)/i }).click()
-    expect((await csv).suggestedFilename()).toBe('stratmap-roles.csv')
+    expect((await csv).suggestedFilename()).toBe('orgsmith-roles.csv')
   })
 
   test('deleting the workspace needs its name, then lands on onboarding with a restore offer', async () => {

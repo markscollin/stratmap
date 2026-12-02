@@ -1,4 +1,4 @@
-// Roadmap 2.6: public share pages of Free workspaces carry the "Made with StratMap" mark.
+// Roadmap 2.6: public share pages of Free workspaces carry the "Made with Orgsmith" mark.
 // The API exposes only a boolean, never the plan.
 import { vi, describe, it, expect, beforeAll, beforeEach } from 'vitest'
 

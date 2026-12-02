@@ -19,7 +19,7 @@ describe('Dashboard — a failed chart list', () => {
     useChartStore.setState({ charts: [], loaded: false, loading: false, error: true, fetchCharts } as never)
     render(<MemoryRouter><Dashboard /></MemoryRouter>)
     expect(screen.getByTestId('load-error')).toHaveTextContent("Couldn't load your dashboard")
-    expect(screen.queryByText('Welcome to StratMap')).toBeNull()
+    expect(screen.queryByText('Welcome to Orgsmith')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /Retry/ }))
     expect(fetchCharts).toHaveBeenCalledTimes(1)
   })

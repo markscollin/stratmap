@@ -37,7 +37,7 @@ export function OnboardingPage() {
   const { addToast } = useToastStore()
   const { createChart } = useChartStore()
 
-  useEffect(() => { document.title = 'Get started — StratMap' }, [])
+  useEffect(() => { document.title = 'Get started — Orgsmith' }, [])
 
   const [step, setStep] = useState<Step>(1)
   const [workspaceName, setWorkspaceName] = useState('')
@@ -125,7 +125,7 @@ export function OnboardingPage() {
 
       const firstName = greetingName(user?.name)
       if (then === 'import') {
-        addToast(`Welcome to StratMap, ${firstName}! Choose your file to import your people.`, 'success')
+        addToast(`Welcome to Orgsmith, ${firstName}! Choose your file to import your people.`, 'success')
         navigate('/charts?import=1')
         return
       }
@@ -133,12 +133,12 @@ export function OnboardingPage() {
         const { nodes, edges, departments } = buildChartTemplate(start.template)
         const chart = await createChart('Current Structure', nodes, edges, departments)
         if (chart) {
-          addToast(`Welcome to StratMap, ${firstName}! Your starter chart is ready.`, 'success')
+          addToast(`Welcome to Orgsmith, ${firstName}! Your starter chart is ready.`, 'success')
           navigate(`/charts/${chart.id}`)
           return
         }
       }
-      addToast(`Welcome to StratMap, ${firstName}!`, 'success')
+      addToast(`Welcome to Orgsmith, ${firstName}!`, 'success')
       navigate('/charts')
     } catch (err) {
       console.error('[onboarding] workspace creation failed:', err)
@@ -162,7 +162,7 @@ export function OnboardingPage() {
           fontSize: 14, fontWeight: 800, color: '#fff',
           boxShadow: '0 4px 14px var(--brand-glow)',
         }}>SM</div>
-        <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px' }}>StratMap</span>
+        <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px' }}>Orgsmith</span>
       </div>
 
       {/* A workspace they deleted can be restored for 30 days (roadmap 4.2) */}
@@ -333,7 +333,7 @@ function Step2({
     <>
       <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '.5px', marginBottom: 8 }}>Step 2 of 2</p>
       <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text)', letterSpacing: '-.4px', marginBottom: 6 }}>Invite your team</h2>
-      <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 28 }}>StratMap is better with your team — you can always do this later</p>
+      <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 28 }}>Orgsmith is better with your team — you can always do this later</p>
 
       {invites.map((row, idx) => (
         <div key={idx} style={{ display: 'flex', gap: 8, marginBottom: 10, alignItems: 'center' }}>

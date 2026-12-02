@@ -18,7 +18,7 @@ export function LoadError({ what, onRetry, busy = false }: { what: string; onRet
       <button
         onClick={onRetry}
         disabled={busy}
-        style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 20px', background: 'var(--brand)', border: 'none', borderRadius: 9, color: '#fff', fontSize: 13, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.7 : 1 }}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 20px', background: 'var(--brand-fill)', border: 'none', borderRadius: 9, color: '#fff', fontSize: 13, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.7 : 1 }}
       >
         <RotateCw size={14} /> {busy ? 'Retrying…' : 'Retry'}
       </button>

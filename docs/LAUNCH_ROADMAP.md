@@ -1,6 +1,6 @@
 # Launch roadmap (2026-11-24)
 
-What is left between StratMap and taking real money, in the order to do it. This comes from the full review of
+What is left between Orgsmith and taking real money, in the order to do it. This comes from the full review of
 commit `9675937` (security, billing, data integrity, a UX pass in a real browser, and a full build and test run).
 
 **Relationship to the other files.** Items here continue the numbering of `docs/LAUNCH_REVIEW_BACKLOG.md`
@@ -124,12 +124,12 @@ Sizes: **S** under half a day, **M** one to two days, **L** three days or more.
 ### R-58 Workspace export can exceed the response limit
 - [x] **Done 2026-11-24.** The JSON export is written chart by chart (`res.write`, a streamed reply), each chart's rows read in their own
   queries, not pretty-printed, and versions are listed **without** their contents: name, kind, date, author, counts and a `dataUrl`
-  (the existing `GET /api/charts/:id/snapshots/:snapshotId`, readable by any member). Format is now `stratmap-workspace-export/2`.
+  (the existing `GET /api/charts/:id/snapshots/:snapshotId`, readable by any member). Format is now `orgsmith-workspace-export/2`.
   Test: 20 charts × 300 roles × 84 versions exports under 4 MB (`data-rights.test.ts`). **To check on a preview:** Vercel documents no
   4.5 MB cap for streamed replies; confirm a large export downloads there (not verifiable locally).
   **Follow-up (2026-11-24):** the per-version `dataUrl` links were a poor answer for a data export (they need a signed-in session, so
   they are useless once someone has left). Replaced by a downloadable file per chart with every version's contents
-  (`?format=versions&chartId=`, format `stratmap-chart-versions/1`, own 60/hour limit), offered in Settings → General → Export as a
+  (`?format=versions&chartId=`, format `orgsmith-chart-versions/1`, own 60/hour limit), offered in Settings → General → Export as a
   chart picker + "Version history (JSON)" (`VersionHistoryDownload`). The main export lists `versionsFile` per chart.
 - **Problem (verified in code; size not measured).** `api/workspace/export.ts:101` puts every chart version's full `data`
   (`chartVersions`) into one body, pretty-printed (`:106`, `JSON.stringify(body, null, 2)`). Each chart can keep 50 manual + 20 automatic
@@ -407,11 +407,11 @@ domain + `APP_URL` + email DNS (O-03), Vercel Pro (O-02), Stripe live (O-04), pr
 - [x] 2026-11-26: "Update this chart from the file" in the import dialog (default for a chart that came from a file). Rows match roles by
   the file's ID, then email, then a name only one role has (both keys are now stored on the role, `nodes.external_id`/`email`, migration
   0020, private; the chart CSV export writes them back). The review lists joiners, leavers, moves and field changes; only columns in the
-  file change; open/planned roles made in StratMap are kept; leavers can be kept. `POST /api/charts/:id/sync` applies it through the
+  file change; open/planned roles made in Orgsmith are kept; leavers can be kept. `POST /api/charts/:id/sync` applies it through the
   version-restore path (atomic, revision-claimed, removed roles to the 3-day trash, a "Before update from file" version first); positions
   and photos of existing roles never change. Tests: `updateFromFile.test.ts`, `sync.test.ts`, `ImportDialog.test.tsx`, `update-from-file.spec.ts`.
   The import only adds roles or makes a new chart. Customers' people data lives elsewhere and changes weekly; without a way to re-sync, the chart goes stale, which is the
-  exact problem the landing page says StratMap solves. Build "Update from file": re-upload the same CSV/XLSX (or a new export from the HR system), match rows to roles by the
+  exact problem the landing page says Orgsmith solves. Build "Update from file": re-upload the same CSV/XLSX (or a new export from the HR system), match rows to roles by the
   ID column (then email), and show a diff (joiners, leavers, moves, title changes) to accept before applying, through the same atomic path as R-59. Positions of unchanged roles stay.
   Reuse `importOrg.ts`'s mapping and rules. This is cheaper than an integration and covers every HR system.
 
@@ -423,7 +423,7 @@ domain + `APP_URL` + email DNS (O-03), Vercel Pro (O-02), Stripe live (O-04), pr
   revision-checked). Optional **daily sync** in the daily-maintenance job, with a brake: it holds when more than max(5, 10%) of the chart
   would leave, when BambooHR lists nobody, or when the data has an importer error; the dialog says why. Same engine and atomic apply as
   R-77 (shared `api/_lib/chartUpdate.ts`), a "Before BambooHR sync" version first. Audit `integration.connected`/`disconnected`,
-  `chart.synced_from_hr` (actor "StratMap" for the daily one). **Not checked against BambooHR's docs or a real account** (the docs host was
+  `chart.synced_from_hr` (actor "Orgsmith" for the daily one). **Not checked against BambooHR's docs or a real account** (the docs host was
   unreachable from the sandbox): O-16 in `docs/OWNER_CHECKLIST.md`. Tests: `hr-sync.test.ts` (19), `HrSyncDialog.test.tsx`.
   After R-77. After R-77. **Needs D-8** (which system first). Read-only sync on a schedule into a chart, using the R-77 diff engine; secrets in env/Vercel, not the DB, or encrypted.
   Probably an Enterprise or Growth add-on.
@@ -478,7 +478,7 @@ domain + `APP_URL` + email DNS (O-03), Vercel Pro (O-02), Stripe live (O-04), pr
 Paste this as the first message of a new Claude Code session (edit the phase line to move on):
 
 ```text
-We're working through docs/LAUNCH_ROADMAP.md for StratMap. If that file is missing from your checkout, run
+We're working through docs/LAUNCH_ROADMAP.md for Orgsmith. If that file is missing from your checkout, run
 `git fetch origin claude/magical-cannon-a545tb && git merge --no-edit FETCH_HEAD` first.
 
 1. Read CLAUDE.md and docs/LAUNCH_ROADMAP.md in full ("How to use this file" is the working agreement).

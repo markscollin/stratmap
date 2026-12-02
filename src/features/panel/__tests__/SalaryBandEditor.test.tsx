@@ -65,7 +65,7 @@ describe('SalaryBandEditor', () => {
   })
 })
 
-// R-65: placeholders that read as labels, and the currency StratMap prices in (or the one last used) instead of USD.
+// R-65: placeholders that read as labels, and the currency Orgsmith prices in (or the one last used) instead of USD.
 describe('SalaryBandEditor defaults (R-65)', () => {
   it('says Min / Max in the empty boxes, not 0', () => {
     const { min, max } = setup()

@@ -83,9 +83,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const list = await db.select({ id: chartSnapshots.id }).from(chartSnapshots)
         .where(eq(chartSnapshots.chartId, chart.id)).orderBy(desc(chartSnapshots.createdAt), desc(chartSnapshots.id))
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
-      res.setHeader('Content-Disposition', `attachment; filename="stratmap-versions-${chart.id}.json"`)
+      res.setHeader('Content-Disposition', `attachment; filename="orgsmith-versions-${chart.id}.json"`)
       res.status(200)
-      res.write('{' + JSON.stringify('format') + ':' + JSON.stringify('stratmap-chart-versions/1')
+      res.write('{' + JSON.stringify('format') + ':' + JSON.stringify('orgsmith-chart-versions/1')
         + ',"exportedAt":' + JSON.stringify(new Date().toISOString())
         + ',"chart":' + JSON.stringify({ id: chart.id, name: chart.name }) + ',"versions":[')
       for (const [i, { id }] of list.entries()) {
@@ -111,17 +111,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       const { csv } = buildWorkspaceRolesCsv(perChart)
       res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-      res.setHeader('Content-Disposition', 'attachment; filename="stratmap-roles.csv"')
+      res.setHeader('Content-Disposition', 'attachment; filename="orgsmith-roles.csv"')
       return res.status(200).end(csv)
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
-    res.setHeader('Content-Disposition', 'attachment; filename="stratmap-workspace.json"')
+    res.setHeader('Content-Disposition', 'attachment; filename="orgsmith-workspace.json"')
     res.status(200)
     const field = (key: string, value: unknown, first = false) => `${first ? '' : ','}${JSON.stringify(key)}:${JSON.stringify(value)}`
 
     res.write('{' + field('exportedAt', new Date().toISOString(), true)
-      + field('format', 'stratmap-workspace-export/2')
+      + field('format', 'orgsmith-workspace-export/2')
       + field('workspace', { id: ws.id, name: ws.name, planTier: ws.planTier, createdAt: ws.createdAt })
       + field('members', members.map(({ workspaceId: _w, ...m }) => m))
       + field('invites', invites.map(({ workspaceId: _w, tokenHash: _t, ...i }) => i))

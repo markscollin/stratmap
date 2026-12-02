@@ -180,7 +180,7 @@ describe('OnboardingPage — Step 2', () => {
 
     await waitFor(() => {
       const { toasts } = useToastStore.getState()
-      expect(toasts.some(t => t.message.includes('Welcome to StratMap'))).toBe(true)
+      expect(toasts.some(t => t.message.includes('Welcome to Orgsmith'))).toBe(true)
     })
   })
 

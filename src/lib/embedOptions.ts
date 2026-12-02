@@ -2,7 +2,7 @@ import type { OrgNode } from '../types'
 
 // Options a chart's embed code can carry in its address (`/embed/<code>?theme=light&names=hide`). Pure, so the
 // share panel (which writes them) and the embed page (which reads them) cannot disagree.
-//   theme=light|dark  show the chart in that theme whatever the visitor's StratMap theme is (no value = the visitor's own, dark by default)
+//   theme=light|dark  show the chart in that theme whatever the visitor's Orgsmith theme is (no value = the visitor's own, dark by default)
 //   names=hide        show roles by title only: no person's name, initials or photo
 // Unknown values are ignored, so an old or hand-edited embed can never break the page.
 // "Hide names" is a display option for the page that embeds the chart. The public share link still holds the names, so it is not a privacy control.

@@ -1,4 +1,4 @@
-# StratMap Development Backlog
+# Orgsmith Development Backlog
 *All remaining work across Sprints 2–7. Check off tasks as they're completed.*
 
 > **This file is historical (the original sprint list).** The live backlog is
@@ -157,7 +157,7 @@
 ---
 
 ## Sprint 3 — Auth + Workspace + Invite Flow
-**Goal:** StratMap becomes a real multi-user product. Users can sign up, create a workspace, and invite colleagues.
+**Goal:** Orgsmith becomes a real multi-user product. Users can sign up, create a workspace, and invite colleagues.
 
 **Prerequisite:** Install Clerk
 ```bash
@@ -165,7 +165,7 @@ npm install @clerk/clerk-react
 ```
 
 ### 3.1 — Clerk Auth Setup
-**Prompt:** Set up Clerk authentication in StratMap
+**Prompt:** Set up Clerk authentication in Orgsmith
 
 - [ ] Install @clerk/clerk-react
 - [ ] Add VITE_CLERK_PUBLISHABLE_KEY to .env.local
@@ -252,7 +252,7 @@ npm install @clerk/clerk-react
 ---
 
 ### 3.4 — Permission Gating Across UI
-**Prompt:** Enforce role-based permissions throughout StratMap
+**Prompt:** Enforce role-based permissions throughout Orgsmith
 
 - [ ] Create src/hooks/usePermission.ts:
   - [ ] Export: canEdit, canAdmin, canComment, isOwner (booleans)
@@ -284,7 +284,7 @@ npm install @clerk/clerk-react
 ---
 
 ## Sprint 4 — Billing + Feature Gating
-**Goal:** StratMap becomes a commercial product. Users hit real limits and see upgrade prompts.
+**Goal:** Orgsmith becomes a commercial product. Users hit real limits and see upgrade prompts.
 
 **Prerequisite:** Install Stripe
 ```bash
@@ -292,7 +292,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
 ```
 
 ### 4.1 — Plan and Limits State
-**Prompt:** Set up billing and plan state in StratMap
+**Prompt:** Set up billing and plan state in Orgsmith
 
 - [ ] Add types to src/types/user.ts:
   - [ ] type PlanTier = 'free' | 'starter' | 'growth' | 'enterprise'
@@ -341,7 +341,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
 ---
 
 ### 4.3 — Limit Enforcement
-**Prompt:** Enforce plan limits throughout StratMap
+**Prompt:** Enforce plan limits throughout Orgsmith
 
 - [ ] Chart creation limit:
   - [ ] In ChartView, check isAtChartLimit before "New chart"
@@ -358,7 +358,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
   - [ ] PNG export: available all, watermark on Free
   - [ ] PDF export: check plan, show UpgradeModal if Free
 - [ ] Free tier PNG watermark:
-  - [ ] Add "Made with StratMap" text bottom-right
+  - [ ] Add "Made with Orgsmith" text bottom-right
   - [ ] 12px, DM Sans, --dim colour
 - [ ] Use usePlanLimits hook consistently (no inline logic)
 - [ ] Test all limit enforcement scenarios
@@ -403,7 +403,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
 **Goal:** Charts can be shared with anyone. Users can export clean images.
 
 ### 5.1 — Read-only Share Link
-**Prompt:** Build the share link feature in StratMap
+**Prompt:** Build the share link feature in Orgsmith
 
 - [ ] Add share state to chartStore:
   - [ ] shareToken (string | null)
@@ -426,7 +426,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
   - [ ] Top bar: logo + chart name + status badge + "Sign up free" button (--grad-brand)
   - [ ] "Sign up free" → /sign-up
   - [ ] No sidebar, no TopNav (clean view)
-  - [ ] Footer: "Made with StratMap" (subtle)
+  - [ ] Footer: "Made with Orgsmith" (subtle)
 - [ ] Add "Copy share link" to chart card menu (only if sharing enabled)
 - [ ] Do NOT wrap /share/:token in AuthProvider
 - [ ] Test share link public access, password protection, read-only rendering
@@ -442,12 +442,12 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
   - [ ] Options: scale (1 or 2), includeWatermark, filename
   - [ ] Use html-to-image to target canvas SVG
   - [ ] Scale up to 2x for retina quality
-  - [ ] If watermark: overlay "Made with StratMap" text (bottom-right, 13px, --dim)
+  - [ ] If watermark: overlay "Made with Orgsmith" text (bottom-right, 13px, --dim)
   - [ ] Auto-download PNG file
 - [ ] Create Export button in canvas toolbar (download icon)
 - [ ] Build Export panel (popover):
   - [ ] "Export as PNG" option (available all)
-    - [ ] Sub-label on Free: "Includes StratMap watermark"
+    - [ ] Sub-label on Free: "Includes Orgsmith watermark"
   - [ ] "Export as PDF" option (Starter+ only)
     - [ ] Lock icon + "Starter feature" on Free
     - [ ] Clicking on Free opens UpgradeModal
@@ -463,7 +463,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
 ---
 
 ### 5.3 — Polish and Soft Launch Prep
-**Prompt:** Prepare StratMap for soft launch
+**Prompt:** Prepare Orgsmith for soft launch
 
 - [ ] Empty states across app:
   - [ ] Dashboard (no charts): welcome message + quick start guide (3 cards)
@@ -492,7 +492,7 @@ npm install @stripe/stripe-js @stripe/react-stripe-js
   - [ ] Show friendly error screen on crash
   - [ ] Show error stack in development
 - [ ] Update index.html:
-  - [ ] Title: "StratMap — Map your organisation"
+  - [ ] Title: "Orgsmith — Map your organisation"
   - [ ] Meta description
   - [ ] OG image meta tags (placeholder)
   - [ ] Theme colour: #060D18
@@ -738,16 +738,16 @@ npm install @tiptap/extension-placeholder @tiptap/extension-character-count
   - [ ] After sharing chart on Free: show after link copied
     - [ ] "Upgrade to Starter to remove watermark and password-protect links."
 - [ ] Shared chart view footer:
-  - [ ] Replace plain "Made with StratMap" text with styled component
-  - [ ] Logo mark + "Made with StratMap" + "Try it free →" link
+  - [ ] Replace plain "Made with Orgsmith" text with styled component
+  - [ ] Logo mark + "Made with Orgsmith" + "Try it free →" link
   - [ ] Primary viral growth mechanism — style well
 - [ ] Page titles (dynamic):
-  - [ ] Dashboard: "StratMap — Dashboard"
-  - [ ] Chart library: "StratMap — Org Charts"
-  - [ ] Canvas: "[Chart name] — StratMap"
-  - [ ] Roles: "StratMap — Roles"
-  - [ ] Shared view: "[Chart name] — Shared via StratMap"
-  - [ ] Sign in: "Sign in — StratMap"
+  - [ ] Dashboard: "Orgsmith — Dashboard"
+  - [ ] Chart library: "Orgsmith — Org Charts"
+  - [ ] Canvas: "[Chart name] — Orgsmith"
+  - [ ] Roles: "Orgsmith — Roles"
+  - [ ] Shared view: "[Chart name] — Shared via Orgsmith"
+  - [ ] Sign in: "Sign in — Orgsmith"
 - [ ] Test all upgrades prompts, soft launch readiness
 
 ---

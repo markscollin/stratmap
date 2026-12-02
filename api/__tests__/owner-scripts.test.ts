@@ -18,7 +18,7 @@ const GOOD = {
   CRON_SECRET: 'a'.repeat(40), ADMIN_SECRET: 'b'.repeat(40), RESEND_API_KEY: 're_abc',
   APP_URL: 'https://stratmap.example.com', ANTHROPIC_API_KEY: 'sk-ant-abc',
   SENTRY_DSN: 'https://k@o.ingest.sentry.io/1', VITE_SENTRY_DSN: 'https://k@o.ingest.sentry.io/1',
-  EMAIL_FROM: 'StratMap <hi@stratmap.example.com>', VITE_SUPPORT_EMAIL: 'help@stratmap.example.com',
+  EMAIL_FROM: 'Orgsmith <hi@stratmap.example.com>', VITE_SUPPORT_EMAIL: 'help@stratmap.example.com',
   BILLING_ALERT_EMAIL: 'owner@stratmap.example.com', // a launch requirement since R-69.6: refunds and disputes must reach a person
 }
 const checkEnv = (vars: Record<string, string>) => {

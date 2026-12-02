@@ -7,7 +7,7 @@ import { useUserStore } from '../../store/userStore'
 
 const small = { fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 14px' } as const
 const ghostBtn = { padding: '8px 14px', background: 'transparent', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)', fontSize: 13, fontWeight: 600, cursor: 'pointer' } as const
-const primaryBtn = (enabled: boolean) => ({ padding: '8px 14px', background: enabled ? 'var(--brand)' : 'var(--raised)', border: 'none', borderRadius: 8, color: enabled ? '#fff' : 'var(--dim)', fontSize: 13, fontWeight: 600, cursor: enabled ? 'pointer' : 'default' }) as const
+const primaryBtn = (enabled: boolean) => ({ padding: '8px 14px', background: enabled ? 'var(--brand-fill)' : 'var(--raised)', border: 'none', borderRadius: 8, color: enabled ? '#fff' : 'var(--dim)', fontSize: 13, fontWeight: 600, cursor: enabled ? 'pointer' : 'default' }) as const
 const field = { width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)', fontSize: 14, marginBottom: 10 } as const
 
 export function TransferOwnership() {

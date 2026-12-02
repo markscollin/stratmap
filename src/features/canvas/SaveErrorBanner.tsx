@@ -13,7 +13,7 @@ export function SaveErrorBanner({ chartId, onReload, flow = false }: { chartId: 
   const button = (primary: boolean) => ({
     display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 8,
     fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' as const,
-    background: primary ? 'var(--brand)' : 'transparent', color: primary ? '#fff' : 'var(--text)',
+    background: primary ? 'var(--brand-fill)' : 'transparent', color: primary ? '#fff' : 'var(--text)',
     border: primary ? 'none' : '1px solid var(--border)',
   })
   return (

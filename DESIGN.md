@@ -1,16 +1,16 @@
-# StratMap — Design & Product Brief
-*The authoritative reference for building StratMap in Claude Code.*
+# Orgsmith — Design & Product Brief
+*The authoritative reference for building Orgsmith in Claude Code.*
 *Last updated: May 2026*
 
 ---
 
-## What StratMap Is
+## What Orgsmith Is
 
-StratMap is a collaborative org chart and people planning tool for HR teams, founders, and operations leaders. It lets companies create, manage, and get approval on org charts — treating them as living documents that evolve as the company changes.
+Orgsmith is a collaborative org chart and people planning tool for HR teams, founders, and operations leaders. It lets companies create, manage, and get approval on org charts — treating them as living documents that evolve as the company changes.
 
 **Core promise:** *"Map your organisation. Build it deliberately."*
 
-**The three things StratMap does:**
+**The three things Orgsmith does:**
 1. Visualise your organisation as an interactive, draggable org chart
 2. Attach living job descriptions to every role and route them through an approval workflow
 3. Plan headcount — open roles, backfills, new hires — mapped onto the chart
@@ -131,14 +131,14 @@ Finance:      #06B6D4
 ### Navigation
 
 **Sidebar (left, collapsible):**
-- Logo mark (SM) + "StratMap" wordmark
+- Logo mark (SM) + "Orgsmith" wordmark
 - Nav items: Dashboard, Org Charts, Roles, Headcount
 - Bottom: Settings, Collapse toggle
 - Active state: brand-coloured left border (2px), brand text, nav-active background
 - Collapsed state: 56px wide, icons only, no labels
 
 **Top nav:**
-- Left: breadcrumb (StratMap → current page)
+- Left: breadcrumb (Orgsmith → current page)
 - Centre: search bar with ⌘K shortcut hint
 - Right: theme toggle, notification bell, user avatar
 
@@ -579,5 +579,5 @@ interface UserStore {
 
 ---
 
-*This document is the single source of truth for StratMap's design and product decisions.
+*This document is the single source of truth for Orgsmith's design and product decisions.
 Reference it in every Claude Code session. Last updated May 2026.*

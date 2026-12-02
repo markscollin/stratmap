@@ -233,7 +233,7 @@ function downloadTemplate() {
   const url = URL.createObjectURL(new Blob([buildTemplateCsv()], { type: 'text/csv;charset=utf-8' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'stratmap-import-template.csv'
+  a.download = 'orgsmith-import-template.csv'
   a.click()
   URL.revokeObjectURL(url)
 }
@@ -336,7 +336,7 @@ function MapStep({ sheet, fileName, mapping, onChange, chart, target, onTarget, 
           />
         ))}
       </div>
-      {/* Files exported from StratMap fill these in, which keeps the chart's shape and formatting. */}
+      {/* Files exported from Orgsmith fill these in, which keeps the chart's shape and formatting. */}
       <details open={advancedMapped} style={{ marginTop: 14 }}>
         <summary style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', cursor: 'pointer', marginBottom: 10 }}>
           Layout and formatting (optional)

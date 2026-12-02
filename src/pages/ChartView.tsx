@@ -384,7 +384,7 @@ export function ChartView() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(wantsDialog && isAtChartLimit())
   const [showImport, setShowImport] = useState(wantsDialog && deepLink === 'import' && !isAtChartLimit())
 
-  useEffect(() => { document.title = 'StratMap — Org Charts' }, [])
+  useEffect(() => { document.title = 'Orgsmith — Org Charts' }, [])
   useEffect(() => { if (!loaded && !loadFailed) fetchCharts() }, [loaded, loadFailed, fetchCharts])
 
   // The deep link has been read into the dialogs' initial state above; drop it from the URL so a reload doesn't reopen it.

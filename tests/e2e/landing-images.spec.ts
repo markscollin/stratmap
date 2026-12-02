@@ -17,7 +17,7 @@ test('landing page pictures', async ({ browser }) => {
   const ctx = await signedInContext(browser, u.slug)
   const page = await ctx.newPage()
   await onboard(page, 'Example Co')
-  await setPlanFor(u.slug, 'growth') // no "Made with StratMap" pill in the picture
+  await setPlanFor(u.slug, 'growth') // no "Made with Orgsmith" pill in the picture
   const headers = { 'X-Dev-User': u.slug }
 
   const { nodes, edges, departments } = buildChartTemplate('scaleup')

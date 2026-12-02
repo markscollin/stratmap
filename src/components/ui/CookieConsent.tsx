@@ -26,7 +26,7 @@ export function CookieConsent() {
       }}
     >
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: 'var(--text)' }}>
-        We use strictly necessary cookies to run StratMap, and optional analytics cookies to improve it. See our{' '}
+        We use strictly necessary cookies to run Orgsmith, and optional analytics cookies to improve it. See our{' '}
         <Link to="/privacy" style={{ color: 'var(--brand)', textDecoration: 'none' }}>Privacy Policy</Link>.
       </p>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
